@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IELTS Writing · IELTS Study</title>
+<meta name="claude:search" content="A study website for IELTS Writing, split into topics: Academic Task 1 charts, graphs, processes and maps, General Training letters, and every Task 2 essay type, each with a paragraph plan, useful sentences and an annotated model answer. It also has band descriptors, linking words, grammar, a B2 vocabulary trainer with 15 topics, Vietnamese flashcards and gap-fills, a timed self-test with random questions, and a page where Claude marks a pasted essay by criterion. Styled like a marked exam paper with red-pen notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,700;1,400&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+<header class="top">
+<a class="brand" href="#home"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="2" width="20" height="24" rx="2" fill="#fff"/><path d="M7 9h12M7 13h12M7 17h8" stroke="#1b2466" stroke-width="2"/><path d="M17 24l8-10 2 2-8 10-3 1z" fill="#ff6f62"/></svg><span>IELTS Study</span></a>
+<nav class="switch" aria-label="Skill"><a href="index.html" data-side="writing" aria-current="page">Writing</a><a href="speaking.html" data-side="speaking">Speaking</a></nav>
+<span class="sp"></span>
+<button class="tbtn" id="navToggle" aria-expanded="false" aria-controls="side">Topics</button>
+<a class="tbtn vb" href="#self-test">Self-test</a>
+<a class="tbtn vb" href="#vocabulary">Vocabulary</a>
+<a class="tbtn hot" href="#feedback">AI feedback</a>
+</header>
+<div class="shell">
+<aside id="side"><input id="find" type="search" placeholder="Find a topic" aria-label="Find a topic"><nav id="nav"></nav></aside>
+<main id="main">
+
+<!-- HOME -->
+<section id="home" data-g="Start here" data-t="Home">
+<div class="hero">
+<div>
+<h1>Write your way to Band 7 and beyond</h1>
+<p class="lead">Every IELTS Writing task follows a small number of structures. Learn each one, see it in a marked model answer, build the language, then get your own essay marked.</p>
+<div class="facts">
+<div><b>60 min</b><span>for both tasks</span></div>
+<div><b>150+</b><span>words in Task 1 (about 20 min)</span></div>
+<div><b>250+</b><span>words in Task 2 (about 40 min)</span></div>
+<div><b>×2</b><span>Task 2 counts double</span></div>
+</div>
+</div>
+<div class="demo" aria-label="An answer sheet with each paragraph colour-coded">
+<div class="score">7.5</div>
+<div class="blk"><span class="pen">paraphrase + position</span><div class="ln" style="background:var(--p1);width:96%"></div><div class="ln" style="background:var(--p1);width:70%"></div></div>
+<div class="blk"><span class="pen">one main idea</span><div class="ln" style="background:var(--p2);width:100%"></div><div class="ln" style="background:var(--p2);width:92%"></div><div class="ln" style="background:var(--p2);width:60%"></div></div>
+<div class="blk"><span class="pen">+ example</span><div class="ln" style="background:var(--p3);width:98%"></div><div class="ln" style="background:var(--p3);width:94%"></div><div class="ln" style="background:var(--p3);width:52%"></div></div>
+<div class="blk"><span class="pen">sum up, no new ideas</span><div class="ln" style="background:var(--p4);width:90%"></div><div class="ln" style="background:var(--p4);width:44%"></div></div>
+</div>
+</div>
+<h2>A study path in four stops</h2>
+<div class="path">
+<a href="#criteria" class="b1"><b>Know the marking</b><span>The four criteria and what separates Band 6 from Band 7.</span></a>
+<a href="#task2-basics" class="b2"><b>Master the structures</b><span>A plan and model answer for every Task 1 and Task 2 type.</span></a>
+<a href="#vocabulary" class="b3"><b>Build B2+ language</b><span>Flashcards and gap-fills in English and Vietnamese, linking words, grammar.</span></a>
+<a href="#self-test" class="b4"><b>Test yourself</b><span>A random exam question, timed, marked by AI when you press Submit.</span></a>
+</div>
+<h2>What moves you up a band</h2>
+<div class="tw"><table class="stack"><thead><tr><th>Band</th><th>What the writing looks like</th><th>Focus next</th></tr></thead><tbody>
+<tr><td>5</td><td>Answers only part of the task; ideas listed, not developed; frequent errors that slow the reader.</td><td>Paragraph plans, complete sentences, basic accuracy.</td></tr>
+<tr><td>6</td><td>Covers every part of the task, but some ideas are thin; linkers feel mechanical; errors are noticeable but meaning is clear.</td><td>Develop each idea with an explanation and example; vary linkers.</td></tr>
+<tr><td>7</td><td>Clear position throughout; each paragraph has one clear central idea; some less common vocabulary used well; many error-free complex sentences.</td><td>Precise collocations, fewer small errors, a sharper Task 1 overview.</td></tr>
+<tr><td>8+</td><td>Fully developed, well-supported ideas; cohesion feels natural; wide, precise vocabulary; errors are rare.</td><td>Nuance, natural referencing, consistently accurate grammar.</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- CRITERIA -->
+<section id="criteria" data-g="Start here" data-t="How you're scored" hidden>
+<h1>How you're scored</h1>
+<p class="lead">Each task gets a band from 0 to 9 on four equally weighted criteria. Task 2 counts twice as much as Task 1 in your Writing score.</p>
+<div class="cols">
+<div class="card b1"><h4>Task Achievement / Task Response</h4>Did you answer every part of the question? Task 1 calls it Task Achievement (overview, key features, accurate data, or in letters all three bullets with the right tone). Task 2 calls it Task Response (clear position, developed ideas).</div>
+<div class="card b2"><h4>Coherence and Cohesion</h4>Is it logically organised? Clear paragraphs, one central idea each, ideas that progress, linkers and referencing (this, which, the former) used naturally.</div>
+<div class="card b3"><h4>Lexical Resource</h4>How wide and precise is your vocabulary? Less common words, accurate collocations, correct spelling and word forms.</div>
+<div class="card b4"><h4>Grammatical Range and Accuracy</h4>Do you use a mix of simple and complex structures, and how many sentences are error-free? Punctuation counts here.</div>
+</div>
+<h3>Band descriptors in plain words (Task 2)</h3>
+<p class="note">A simplified summary written for learners, based on the public IELTS Writing band descriptors. Read the official version on ielts.org for exact wording.</p>
+<div class="tw"><table class="stack"><thead><tr><th>Band</th><th>Task Response</th><th>Coherence and Cohesion</th><th>Lexical Resource</th><th>Grammar</th></tr></thead><tbody>
+<tr><td>9</td><td>Fully answers every part; position clear throughout; ideas fully extended and supported.</td><td>Cohesion so natural it goes unnoticed; skilful paragraphing.</td><td>Wide, natural, sophisticated vocabulary; only rare slips.</td><td>Wide range, fully flexible and accurate; only rare slips.</td></tr>
+<tr><td>8</td><td>Answers all parts well; ideas relevant, extended and supported; occasional lapses.</td><td>Logical sequence; all aspects of cohesion managed well.</td><td>Wide range used fluently for precise meaning; occasional word-choice errors.</td><td>Wide range; most sentences error-free.</td></tr>
+<tr><td>7</td><td>Answers all parts; clear position; main ideas extended, though some may over-generalise.</td><td>Clear progression; range of linkers, some over- or under-used; clear central topic per paragraph.</td><td>Enough range for some flexibility; less common words with awareness of style and collocation.</td><td>Variety of complex structures; frequent error-free sentences; a few errors.</td></tr>
+<tr><td>6</td><td>Answers all parts, some more fully than others; position present but conclusions may be unclear; some ideas underdeveloped.</td><td>Coherent overall; linkers effective but sometimes faulty or mechanical; referencing unclear at times.</td><td>Adequate range; tries less common words with some inaccuracy.</td><td>Mix of simple and complex forms; errors that rarely block meaning.</td></tr>
+<tr><td>5</td><td>Only partly answers; position unclear at times; limited development.</td><td>Some organisation but weak progression; linkers inaccurate or overused; repetitive.</td><td>Limited range; noticeable errors that may confuse.</td><td>Limited range; frequent errors; faulty punctuation.</td></tr>
+</tbody></table></div>
+<h3>Five fast wins</h3>
+<ol class="tips">
+<li><b>Task 1 Academic:</b> no overview means Task Achievement is usually held at Band 5 or 6. Always write one.</li>
+<li><b>Task 2:</b> state your position in the introduction and keep it the same in the conclusion.</li>
+<li><b>Under length is penalised.</b> Aim for 170 to 190 words in Task 1 and 260 to 300 in Task 2.</li>
+<li>Each body paragraph needs <b>one</b> central idea, explained and supported.</li>
+<li>Memorised phrases that don't fit the question ("In this day and age, it is a hotly debated topic…") earn nothing.</li>
+</ol>
+</section>
+
+<!-- TASK 1 BASICS -->
+<section id="task1-basics" data-g="Academic Task 1" data-t="Task 1 basics" hidden>
+<h1>Academic Task 1: the four-paragraph plan</h1>
+<p class="lead">You describe a visual in at least 150 words. You report what the data shows; you never give opinions or reasons. One plan works for every chart, table, process and map.</p>
+<div class="plan">
+<div class="b1"><b>Introduction</b><div>Paraphrase what the visual shows, where and when. One sentence.<i>"The line graph compares the proportion of households with internet access in three countries between 2000 and 2020."</i></div></div>
+<div class="b2"><b>Overview</b><div>Two or three main features: the biggest trend, the highest or lowest, the most striking change. No numbers here.<i>"Overall, access rose in all three countries, and the UK had the highest rate throughout."</i></div></div>
+<div class="b3"><b>Body 1</b><div>Details for the first group of data, with figures and comparisons.<small>Group logically: by category, by time period, or similar trends together.</small></div></div>
+<div class="b4"><b>Body 2</b><div>Details for the second group, with figures and comparisons.<small>Select key numbers; don't list every one.</small></div></div>
+</div>
+<h3>How to paraphrase the question</h3>
+<div class="tw"><table><thead><tr><th>Question says</th><th>You write</th></tr></thead><tbody>
+<tr><td>The graph shows</td><td>The line graph illustrates / compares / gives information about</td></tr>
+<tr><td>the number of people who</td><td>how many people</td></tr>
+<tr><td>the percentage of</td><td>the proportion of / the share of</td></tr>
+<tr><td>from 2000 to 2020</td><td>between 2000 and 2020 / over a 20-year period</td></tr>
+<tr><td>in three countries</td><td>in the UK, Brazil and India</td></tr>
+</tbody></table></div>
+<h3>Language of change and comparison</h3>
+<div class="cols">
+<div class="card"><h4>Verbs and nouns</h4><b>Up:</b> rise, increase, grow, climb, surge, soar · a rise, an increase<br><b>Down:</b> fall, decrease, decline, drop, plunge, plummet · a fall, a decline<br><b>Flat:</b> remain stable, level off, plateau<br><b>Up and down:</b> fluctuate · a fluctuation<br><b>Top and bottom:</b> peak at, reach a high of, bottom out at, hit a low of</div>
+<div class="card"><h4>How much</h4><b>Small:</b> slightly, marginally, gradually<br><b>Medium:</b> steadily, moderately, considerably<br><b>Big:</b> significantly, sharply, dramatically<br><b>Pattern:</b> verb + adverb (rose sharply) or adjective + noun (a sharp rise in)</div>
+<div class="card"><h4>Approximation and proportion</h4>just over / just under / roughly / approximately / nearly<br>a quarter (25%), a third (about 33%), half, two-thirds (about 66%), three-quarters (75%)<br>the vast majority, a small minority</div>
+<div class="card"><h4>Comparison</h4>twice as many as · three times higher than<br>the highest, followed by<br>compared with · whereas · while<br>20% and 35% <b>respectively</b><br>the same as · similar to · in contrast</div>
+</div>
+<h3>Tense check</h3>
+<ul class="tips"><li>Past dates (2010, last year): past simple. "Sales <i>fell</i> in 2010."</li><li>Up to now: present perfect. "The town <i>has become</i> more residential."</li><li>Future projections: "is expected to / is predicted to / will".</li><li>Processes and diagrams with no time: present simple, often passive. "The glass <i>is melted</i>."</li></ul>
+<h3>Never do this</h3>
+<ul class="tips"><li>Give reasons ("because people became richer") or opinions.</li><li>Copy the question word for word.</li><li>List every number in order without grouping.</li><li>Write a conclusion that repeats the overview. The overview is your summary.</li></ul>
+</section>
+
+<!-- LINE -->
+<section id="task1-line" data-g="Academic Task 1" data-t="Line graph" hidden>
+<h1>Line graph</h1>
+<p class="lead">Line graphs show change over time. Group lines with similar trends, and describe the direction, the speed, the start, the end and any peaks.</p>
+<div class="task">The graph below shows the percentage of households with internet access in three countries between 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</div>
+<div class="fig" id="lineFig"><svg></svg></div>
+<p class="note">Practice data, made up for this guide.</p>
+<div class="plan">
+<div class="b2"><b>Overview</b><div>All three rose; UK highest throughout; India the most dramatic late growth.</div></div>
+<div class="b3"><b>Body 1</b><div>Starting points in 2000 and the UK's path, slowing near the top.</div></div>
+<div class="b4"><b>Body 2</b><div>Brazil's delayed rise and India's sharp jump after 2010.</div></div>
+</div>
+<div class="sheet"><div class="hd"><span>Model answer · <b class="wcount"></b> words</span><button class="ann">Show structure</button></div>
+<p data-n="intro" style="--pc:var(--p1)">The line graph compares the proportion of households with internet access in the UK, Brazil and India between 2000 and 2020.</p>
+<p data-n="overview" style="--pc:var(--p2)"><span class="k">Overall</span>, access rose considerably in all three countries over the period. The UK had the highest rate throughout, <span class="k">while</span> India, starting from almost zero, saw the most dramatic growth in the final decade.</p>
+<p data-n="body 1" style="--pc:var(--p3)">In 2000, just over a third of British households (35%) were connected, <span class="k">compared with</span> only 5% in Brazil and a mere 1% in India. The UK figure then climbed steadily, reaching 77% by 2010, <span class="k">after which</span> growth slowed as it approached its limit, ending at 94% in 2020.</p>
+<p data-n="body 2" style="--pc:var(--p4)">Brazil followed a similar but delayed pattern. Its rate increased gradually to 32% in 2010 before accelerating to 71% by the end of the period. India, <span class="k">by contrast</span>, remained below 10% until 2010. <span class="k">However</span>, the following ten years brought a sharp rise, with the figure jumping from 8% to 48%, meaning that almost half of Indian households were online by 2020.</p>
+</div>
+<h3>Tips for line graphs</h3>
+<ul class="tips"><li>Many lines? Group them: "the two European countries followed a similar pattern".</li><li>Mention where lines cross: "Brazil overtook Germany in 2015".</li><li>Use "by" for the time reached: "had reached 77% by 2010".</li></ul>
+</section>
+
+<!-- BAR -->
+<section id="task1-bar" data-g="Academic Task 1" data-t="Bar chart" hidden>
+<h1>Bar chart</h1>
+<p class="lead">Bar charts compare categories, sometimes across two or more years. Find the biggest and smallest, and the biggest changes.</p>
+<div class="task">The chart below shows the average number of hours per week that people aged 16–24 spent on five leisure activities in 2010 and 2020.</div>
+<div class="chart" id="barFig"><h4>Hours per week, ages 16–24</h4><div id="barRows"></div><div class="leg"><span><i style="background:var(--c5)"></i>2010</span><span><i style="background:var(--c1)"></i>2020</span></div></div>
+<p class="note">Practice data, made up for this guide.</p>
+<div class="sheet"><div class="hd"><span>Model answer · <b class="wcount"></b> words</span><button class="ann">Show structure</button></div>
+<p data-n="intro" style="--pc:var(--p1)">The bar chart illustrates how many hours per week young people aged 16 to 24 spent on five leisure activities in 2010 and 2020.</p>
+<p data-n="overview" style="--pc:var(--p2)"><span class="k">Overall</span>, there was a clear shift from traditional pastimes towards screen-based online activities. Social media, which was among the least popular activities in 2010, had become the most time-consuming by 2020, <span class="k">while</span> television viewing almost halved.</p>
+<p data-n="2010" style="--pc:var(--p3)">In 2010, watching television was by far the dominant activity, at 15 hours a week. Video games and sport each accounted for 6 hours, <span class="k">while</span> reading and social media took up 5 and 4 hours <span class="k">respectively</span>.</p>
+<p data-n="2020" style="--pc:var(--p4)">A decade later, the picture had changed dramatically. Time spent on social media more than tripled to 14 hours, overtaking television, which fell to 8 hours. Video gaming <span class="k">also</span> rose, from 6 to 9 hours. <span class="k">In contrast</span>, the figures for reading and sport both declined slightly, to 3 and 5 hours <span class="k">respectively</span>.</p>
+</div>
+<h3>Tips for bar charts</h3>
+<ul class="tips"><li>Two years shown? Group by year (as above) or by trend (rose vs fell).</li><li>Use "accounted for", "took up", "made up" for amounts.</li><li>"More than tripled", "almost halved" show the size of change without listing both numbers.</li></ul>
+</section>
+
+<!-- PIE -->
+<section id="task1-pie" data-g="Academic Task 1" data-t="Pie chart" hidden>
+<h1>Pie charts</h1>
+<p class="lead">Pie charts show proportions of a whole. Use fractions and "share" language, and compare the largest slices first.</p>
+<div class="task">The pie charts show the sources used to produce electricity in one country in 1990 and 2020.</div>
+<div class="chart"><div class="pies" id="pies"></div><div class="leg" id="pieLeg"></div></div>
+<p class="note">Practice data, made up for this guide.</p>
+<div class="sheet"><div class="hd"><span>Model answer · <b class="wcount"></b> words</span><button class="ann">Show structure</button></div>
+<p data-n="intro" style="--pc:var(--p1)">The pie charts compare the sources used to generate electricity in one country in 1990 and 2020.</p>
+<p data-n="overview" style="--pc:var(--p2)"><span class="k">Overall</span>, the country moved away from coal towards gas and renewable energy. <span class="k">While</span> coal provided over half of all electricity in 1990, renewables and gas together supplied almost two-thirds by 2020.</p>
+<p data-n="1990" style="--pc:var(--p3)">In 1990, coal was the main source, accounting for 52% of production. Gas and nuclear power made up 20% and 18% <span class="k">respectively</span>, <span class="k">while</span> renewables contributed only 6% and oil a marginal 4%.</p>
+<p data-n="2020" style="--pc:var(--p4)">By 2020, the share of coal had plummeted to 18%, less than half its former level. Gas became the largest single source at 34%, and renewables grew almost fivefold to 29%. Nuclear power, <span class="k">meanwhile</span>, remained relatively stable at 16%, and oil continued to play a minor role, falling slightly to 3%.</p>
+</div>
+<h3>Tips for pie charts</h3>
+<ul class="tips"><li>Vary: "accounted for", "made up", "comprised", "represented", "the share of".</li><li>Fractions: 52% is "just over half", 29% is "under a third", 66% is "about two-thirds".</li><li>Two pies at different dates use past tense and change language; one pie uses comparison only.</li></ul>
+</section>
+
+<!-- TABLE -->
+<section id="task1-table" data-g="Academic Task 1" data-t="Table" hidden>
+<h1>Table</h1>
+<p class="lead">Tables are full of numbers, so selecting is the skill. Look at totals, the highest and lowest, and any column that breaks the pattern.</p>
+<div class="task">The table shows the average monthly living costs for an international student in four cities, in US dollars.</div>
+<div class="tw"><table><thead><tr><th>City</th><th class="n">Rent</th><th class="n">Food</th><th class="n">Transport</th><th class="n">Total</th></tr></thead><tbody>
+<tr><td>Sydney</td><td class="n">1,400</td><td class="n">450</td><td class="n">120</td><td class="n"><b>1,970</b></td></tr>
+<tr><td>Toronto</td><td class="n">1,150</td><td class="n">400</td><td class="n">100</td><td class="n"><b>1,650</b></td></tr>
+<tr><td>Berlin</td><td class="n">750</td><td class="n">320</td><td class="n">60</td><td class="n"><b>1,130</b></td></tr>
+<tr><td>Seoul</td><td class="n">600</td><td class="n">380</td><td class="n">50</td><td class="n"><b>1,030</b></td></tr>
+</tbody></table></div>
+<p class="note">Practice data, made up for this guide.</p>
+<div class="sheet"><div class="hd"><span>Model answer · <b class="wcount"></b> words</span><button class="ann">Show structure</button></div>
+<p data-n="intro" style="--pc:var(--p1)">The table shows the average monthly living costs for an international student in Sydney, Toronto, Berlin and Seoul, divided into rent, food and transport.</p>
+<p data-n="overview" style="--pc:var(--p2)"><span class="k">Overall</span>, Sydney was the most expensive city and Seoul the cheapest, and in every city rent was by far the largest expense.</p>
+<p data-n="costly" style="--pc:var(--p3)">Sydney topped the table with a total of $1,970 per month, driven mainly by rent of $1,400. Toronto was the second most costly at $1,650, with rent of $1,150. In both cities, accommodation made up around 70% of a student's spending.</p>
+<p data-n="cheaper" style="--pc:var(--p4)">The two remaining cities were considerably cheaper. In Berlin, monthly costs totalled $1,130, <span class="k">as</span> rent was roughly half that in Sydney at $750. Seoul had the lowest total, at $1,030, <span class="k">thanks to</span> the lowest rent ($600) and transport costs ($50), <span class="k">although</span> food there ($380) was more expensive than in Berlin ($320). Transport was a minor cost everywhere, ranging from $50 to $120.</p>
+</div>
+<h3>Tips for tables</h3>
+<ul class="tips"><li>Group rows that behave alike (two expensive cities, two cheaper ones).</li><li>Calculate simple relationships: "roughly half", "around 70%".</li><li>Brackets keep numbers tidy: "the lowest rent ($600)".</li></ul>
+</section>
+
+<!-- PROCESS -->
+<section id="task1-process" data-g="Academic Task 1" data-t="Process diagram" hidden>
+<h1>Process diagram</h1>
+<p class="lead">A process has no numbers, so Task Achievement depends on covering every stage in order with sequencing words and the passive voice.</p>
+<div class="task">The diagram shows how glass bottles are recycled.</div>
+<div class="flow">
+<div>Used bottles collected from bottle banks</div><div>Taken by lorry to a recycling plant</div><div>Sorted by colour: clear, green, brown</div><div>Washed to remove labels and dirt</div><div>Crushed into small pieces (cullet)</div><div>Cullet and sand melted in a furnace at about 1,500°C</div><div>Molten glass shaped in moulds</div><div>New bottles filled at a drinks factory</div><div>Delivered to shops, bought and used, then back to bottle banks</div>
+</div>
+<div class="sheet"><div class="hd"><span>Model answer · <b class="wcount"></b> words</span><button class="ann">Show structure</button></div>
+<p data-n="intro" style="--pc:var(--p1)">The diagram illustrates the process by which used glass bottles are recycled and turned into new ones.</p>
+<p data-n="overview" style="--pc:var(--p2)"><span class="k">Overall</span>, the process is cyclical and consists of nine main stages, beginning with the collection of used bottles and ending with new bottles being sold to consumers, who then return them to the start of the cycle.</p>
+<p data-n="stages 1–5" style="--pc:var(--p3)"><span class="k">First</span>, used bottles are collected from bottle banks and transported by lorry to a recycling plant. <span class="k">There</span>, they are sorted according to colour (clear, green and brown) and <span class="k">then</span> thoroughly washed to remove labels and dirt. <span class="k">Once</span> clean, the glass is crushed into small fragments known as cullet.</p>
+<p data-n="stages 6–9" style="--pc:var(--p4)"><span class="k">In the next stage</span>, the cullet is mixed with sand and melted in a furnace at a temperature of around 1,500°C. The molten glass is <span class="k">then</span> poured into moulds and shaped into new bottles. <span class="k">After</span> cooling, these bottles are filled with drinks at a factory and delivered to shops, where they are bought by customers. <span class="k">Finally</span>, once the bottles have been used, they can be returned to bottle banks and the cycle begins again.</p>
+</div>
+<h3>Tips for processes</h3>
+<ul class="tips"><li>Count the stages and say it in the overview: "consists of nine stages".</li><li>Passive present: "is collected", "are sorted". Mix with some active verbs to avoid repetition.</li><li>Sequencers: first, then, next, after that, once, following this, at this point, finally.</li><li>Natural processes (a life cycle) often use active verbs: "the frog lays eggs".</li></ul>
+</section>
+
+<!-- MAP -->
+<section id="task1-map" data-g="Academic Task 1" data-t="Maps" hidden>
+<h1>Maps</h1>
+<p class="lead">Map tasks compare a place at two times. Describe what was built, removed, replaced or kept, and say where, using compass directions.</p>
+<div class="task">The maps show the town of Riverton in 2000 and today.</div>
+<div class="maps" id="maps"></div>
+<p class="note">A practice map, invented for this guide.</p>
+<div class="sheet"><div class="hd"><span>Model answer · <b class="wcount"></b> words</span><button class="ann">Show structure</button></div>
+<p data-n="intro" style="--pc:var(--p1)">The maps show the town of Riverton in 2000 and how it looks today.</p>
+<p data-n="overview" style="--pc:var(--p2)"><span class="k">Overall</span>, Riverton has become more residential and better connected. The most noticeable changes are the replacement of farmland and industry with housing, and the construction of a new bridge across the river.</p>
+<p data-n="north" style="--pc:var(--p3)">North of the river, the farmland that covered most of the area in 2000 has been cleared to make way for a large housing estate. The factory beside the river has been demolished and replaced by apartments, <span class="k">while</span> the railway station in the north-west has remained unchanged.</p>
+<p data-n="south" style="--pc:var(--p4)">South of the river, the row of shops on the main road has been converted into a supermarket with its own car park. A new school has been built next to the park, <span class="k">which</span> has been reduced in size. <span class="k">Finally</span>, a second bridge has been added in the east, linking the new housing estate with the southern part of town.</p>
+</div>
+<h3>Map language</h3>
+<ul class="tips"><li>Changes: was demolished, was replaced by, was converted into, was extended, was relocated, was cleared to make way for, has been constructed.</li><li>No change: remained unchanged, was retained.</li><li>Location: in the north-west, to the east of, opposite, next to, adjacent to, along the river.</li><li>Present perfect for "now" maps; past simple when both maps are in the past.</li></ul>
+</section>
+
+<!-- MIXED -->
+<section id="task1-mixed" data-g="Academic Task 1" data-t="Two visuals" hidden>
+<h1>Two visuals together</h1>
+<p class="lead">When you get two visuals, describe each in its own body paragraph, and write one overview that covers both.</p>
+<div class="task">The bar chart shows the number of international students in one country from 2015 to 2024. The table shows their main fields of study in 2024.</div>
+<div class="cols">
+<div class="chart"><h4>International students (thousands)</h4><div id="mixRows"></div></div>
+<div class="tw" style="margin:14px 0"><table><thead><tr><th>Field, 2024</th><th class="n">Share</th></tr></thead><tbody><tr><td>Business</td><td class="n">34%</td></tr><tr><td>Engineering</td><td class="n">22%</td></tr><tr><td>IT</td><td class="n">18%</td></tr><tr><td>Health</td><td class="n">14%</td></tr><tr><td>Arts</td><td class="n">12%</td></tr></tbody></table></div>
+</div>
+<p class="note">Practice data, made up for this guide.</p>
+<div class="sheet"><div class="hd"><span>Model answer · <b class="wcount"></b> words</span><button class="ann">Show structure</button></div>
+<p data-n="intro" style="--pc:var(--p1)">The bar chart shows the number of international students studying in one country between 2015 and 2024, <span class="k">while</span> the table breaks down their subjects of study in 2024.</p>
+<p data-n="overview" style="--pc:var(--p2)"><span class="k">Overall</span>, international student numbers grew over the period despite a temporary fall, and business was the most popular field by a wide margin.</p>
+<p data-n="chart" style="--pc:var(--p3)">In 2015, there were 120,000 international students, a figure <span class="k">which</span> rose to 160,000 in 2018. Numbers then dropped sharply to 110,000 in 2021, before recovering strongly to reach a peak of 190,000 in 2024.</p>
+<p data-n="table" style="--pc:var(--p4)"><span class="k">Turning to the table</span>, over a third of international students (34%) chose business-related courses in 2024. Engineering and IT were the next most popular, at 22% and 18% <span class="k">respectively</span>. Health accounted for 14% of students, and the arts attracted the smallest share, at 12%.</p>
+</div>
+<p class="note">This answer is a little over 150 words. In the exam, aim for 170 to 190 to give yourself a margin.</p>
+</section>
+
+<!-- GT BASICS -->
+<section id="letter-basics" data-g="General Training Task 1" data-t="Letter basics" hidden>
+<h1>General Training Task 1: letters</h1>
+<p class="lead">You write a letter of at least 150 words in about 20 minutes. It's marked on covering all three bullet points, a clear purpose, and a tone that suits the reader.</p>
+<div class="tw"><table class="stack"><thead><tr><th>Type</th><th>Reader</th><th>Open</th><th>Close</th><th>Style</th></tr></thead><tbody>
+<tr><td>Formal</td><td>A stranger or organisation (manager, council, company)</td><td>Dear Sir or Madam, / Dear Mr Lee,</td><td>Yours faithfully, (no name known) / Yours sincerely, (name known) + full name</td><td>No contractions, polite and indirect: "I would be grateful if…"</td></tr>
+<tr><td>Semi-formal</td><td>Someone you know a little (neighbour, teacher, landlord)</td><td>Dear Mr Patel, / Dear Anna,</td><td>Kind regards, / Best wishes, + first name or full name</td><td>Polite but warmer; some contractions are fine.</td></tr>
+<tr><td>Informal</td><td>A friend or relative</td><td>Dear Sam, / Hi Sam,</td><td>Love, / Best wishes, / See you soon, + first name</td><td>Contractions, phrasal verbs, friendly questions.</td></tr>
+</tbody></table></div>
+<h3>The letter plan</h3>
+<div class="plan">
+<div class="b1"><b>Opening</b><div>Greeting, then one or two sentences that state why you're writing.<i>"I am writing to complain about…" / "I'm so excited that you're coming…"</i></div></div>
+<div class="b2"><b>Bullet 1</b><div>One paragraph, with specific detail (dates, names, amounts).</div></div>
+<div class="b3"><b>Bullet 2</b><div>One paragraph.</div></div>
+<div class="b4"><b>Bullet 3 + close</b><div>One paragraph, often the request or suggestion, then a closing line and sign-off.<i>"I look forward to hearing from you." / "Can't wait to see you!"</i></div></div>
+</div>
+<h3>Useful phrases by purpose</h3>
+<div class="cols">
+<div class="card"><h4>Complaining</h4>I am writing to express my dissatisfaction with… · Unfortunately, … · I would appreciate it if you could… · I trust this matter will be resolved promptly.</div>
+<div class="card"><h4>Requesting</h4>I would be grateful if you could… · Could you possibly…? · I wonder whether it might be possible to…</div>
+<div class="card"><h4>Apologising</h4>I'm really sorry about… · Please accept my apologies for… · To make up for it, I'd like to…</div>
+<div class="card"><h4>Inviting and thanking</h4>I'd love it if you could come to… · Thank you so much for… · It meant a lot to me that…</div>
+</div>
+</section>
+
+<section id="letter-formal" data-g="General Training Task 1" data-t="Formal letter" hidden>
+<h1>Formal letter: complaint</h1>
+<div class="task">You recently bought a piece of equipment for your kitchen but it did not work. When you phoned the shop, your call was not returned. Write a letter to the shop manager. In your letter: describe the problem with the equipment; explain what happened when you returned to the shop; say what you would like the manager to do.</div>
+<div class="sheet"><div class="hd"><span>Model answer · <b class="wcount"></b> words</span><button class="ann">Show structure</button></div>
+<p>Dear Sir or Madam,</p>
+<p data-n="purpose" style="--pc:var(--p1)">I am writing to complain about a coffee machine I purchased from your Kingsway branch on 3 March, and about the way my attempt to return it was handled.</p>
+<p data-n="bullet 1" style="--pc:var(--p2)">When I used the machine for the first time, it made a loud grinding noise and produced only a few drops of lukewarm water. I followed the instructions carefully and tried again several times, <span class="k">but</span> the result was the same. It was clear that the appliance was faulty.</p>
+<p data-n="bullet 2" style="--pc:var(--p3)"><span class="k">The following day</span>, I took the machine back to the shop with my receipt. <span class="k">Unfortunately</span>, the assistant I spoke to insisted that I must have damaged it myself and refused to offer either a replacement or a refund. I found his attitude unhelpful and, frankly, rather rude.</p>
+<p data-n="bullet 3" style="--pc:var(--p4)">I would <span class="k">therefore</span> be grateful if you could arrange a full refund of £89 as soon as possible. I would also appreciate it if you could remind your staff of their obligations regarding faulty goods.</p>
+<p>I look forward to your prompt reply.</p>
+<p>Yours faithfully,<br>Daniel Ortiz</p>
+</div>
+<ul class="tips"><li>Specific details (date, branch, price) make a formal letter convincing.</li><li>"Yours faithfully" because the reader's name is unknown.</li></ul>
+</section>
+
+<section id="letter-semi" data-g="General Training Task 1" data-t="Semi-formal letter" hidden>
+<h1>Semi-formal letter: a problem with a neighbour</h1>
+<div class="task">Your neighbour is having building work done on their house, which is causing you problems. Write a letter to your neighbour. In your letter: explain your situation; describe the problems the work is causing; suggest what could be done.</div>
+<div class="sheet"><div class="hd"><span>Model answer · <b class="wcount"></b> words</span><button class="ann">Show structure</button></div>
+<p>Dear Mr Patel,</p>
+<p data-n="purpose" style="--pc:var(--p1)">I hope you are well. I am writing about the renovation work that has been taking place at your house over the past few weeks.</p>
+<p data-n="bullet 1" style="--pc:var(--p2)">I completely understand that the work needs to be done, and I'm sure the result will be impressive. <span class="k">However</span>, the builders have recently been starting as early as 7 a.m., including on Saturdays. <span class="k">As</span> I work night shifts at the hospital twice a week, the noise of drilling in the morning has made it very difficult for me to sleep.</p>
+<p data-n="bullet 2" style="--pc:var(--p3)"><span class="k">In addition</span>, the builders' van is often parked across my driveway, <span class="k">which means</span> I have sometimes been unable to get my car out and have been late for work.</p>
+<p data-n="bullet 3" style="--pc:var(--p4)">I wonder whether it might be possible to ask the builders to begin after 9 a.m. at weekends, and to park on the street rather than in front of my drive. I would really appreciate it, and I'm happy to discuss this in person if that would be easier.</p>
+<p>Kind regards,<br>Anna Kowalski</p>
+</div>
+<ul class="tips"><li>Soften the complaint: acknowledge their side first ("I completely understand…").</li><li>"I wonder whether it might be possible…" is polite without being stiff.</li></ul>
+</section>
+
+<section id="letter-informal" data-g="General Training Task 1" data-t="Informal letter" hidden>
+<h1>Informal letter: a friend's visit</h1>
+<div class="task">A friend is coming to visit your city for the first time. Write a letter to your friend. In your letter: suggest where they could stay; recommend things to do; explain how to get from the airport.</div>
+<div class="sheet"><div class="hd"><span>Model answer · <b class="wcount"></b> words</span><button class="ann">Show structure</button></div>
+<p>Dear Sam,</p>
+<p data-n="purpose" style="--pc:var(--p1)">I'm so excited that you're finally coming to visit! I've been thinking about your trip, so here are a few ideas to help you plan.</p>
+<p data-n="bullet 1" style="--pc:var(--p2)"><span class="k">As for</span> where to stay, I'd definitely recommend the Old Town. There are loads of small, reasonably priced guesthouses there, and you'll be within walking distance of most of the sights. <span class="k">Of course</span>, you're more than welcome to crash on my sofa for a couple of nights too!</p>
+<p data-n="bullet 2" style="--pc:var(--p3)">There's plenty to do here. If you like history, you can't miss the castle, which has amazing views over the city. On Saturday mornings there's a brilliant food market by the river, and in the evening we could catch a live music show at one of the jazz bars near my flat.</p>
+<p data-n="bullet 3" style="--pc:var(--p4)">Getting from the airport is easy. Just hop on the express train, which takes about 25 minutes, and get off at Central Station. Text me when you land and I'll meet you there.</p>
+<p>Can't wait to see you!</p>
+<p>Love,<br>Mia</p>
+</div>
+<ul class="tips"><li>Informal doesn't mean careless: keep paragraphs and accurate grammar.</li><li>Phrasal verbs and idioms fit here: crash on my sofa, hop on, catch a show.</li></ul>
+</section>
+
+<!-- TASK 2 BASICS -->
+<section id="task2-basics" data-g="Task 2 essays" data-t="Task 2 basics" hidden>
+<h1>Task 2: plan before you write</h1>
+<p class="lead">Task 2 is worth twice as much as Task 1. Spend about 40 minutes: understand the question, plan, write, check.</p>
+<div class="facts">
+<div><b>3 min</b><span>analyse the question</span></div>
+<div><b>5 min</b><span>plan your ideas and position</span></div>
+<div><b>28 min</b><span>write four or five paragraphs</span></div>
+<div><b>4 min</b><span>check grammar and spelling</span></div>
+</div>
+<h3>Recognise the question type</h3>
+<div class="tw"><table class="stack"><thead><tr><th>Type</th><th>Question words</th><th>What to do</th></tr></thead><tbody>
+<tr><td><a href="#task2-opinion">Opinion</a></td><td>To what extent do you agree or disagree? Do you agree?</td><td>Give your view and keep it clear in every paragraph.</td></tr>
+<tr><td><a href="#task2-discussion">Discussion</a></td><td>Discuss both views and give your own opinion.</td><td>Explain each view fairly, then say which you support.</td></tr>
+<tr><td><a href="#task2-advantages">Advantages and disadvantages</a></td><td>What are the advantages and disadvantages? Do the advantages outweigh the disadvantages?</td><td>Cover both sides; answer "outweigh" with a clear judgement.</td></tr>
+<tr><td><a href="#task2-problem">Problem and solution</a></td><td>What are the causes / problems? What can be done?</td><td>Match each solution to a cause or problem.</td></tr>
+<tr><td><a href="#task2-two-part">Two-part question</a></td><td>Two direct questions, e.g. Why is this happening? Is it positive or negative?</td><td>Answer each question in its own paragraph.</td></tr>
+</tbody></table></div>
+<h3>The essay plan</h3>
+<div class="plan">
+<div class="b1"><b>Introduction</b><div>Paraphrase the topic (1 sentence) + thesis that answers the question (1 sentence). 40–60 words.</div></div>
+<div class="b2"><b>Body 1</b><div>Topic sentence → explain → example → link back. 90–110 words.</div></div>
+<div class="b3"><b>Body 2</b><div>Same pattern, a different main idea. 90–110 words.</div></div>
+<div class="b4"><b>Conclusion</b><div>Restate your position and the two main reasons. No new ideas. 30–50 words.</div></div>
+</div>
+<h3>Building a body paragraph</h3>
+<div class="sheet on"><div class="hd"><span>One developed paragraph</span></div>
+<p data-n="topic" style="--pc:var(--p1)">The most obvious advantage of remote work is the time and money it saves.</p>
+<p data-n="explain" style="--pc:var(--p2)">Employees no longer have to spend hours commuting, which reduces stress and gives them more time for their families and personal interests.</p>
+<p data-n="extend" style="--pc:var(--p3)">For employers, the shift means they can rent smaller offices and recruit talented staff from a much wider area.</p>
+<p data-n="example" style="--pc:var(--p4)">A software company based in a capital city, for instance, can hire a developer living in a small town hundreds of kilometres away.</p>
+</div>
+<h3>Paraphrasing the question</h3>
+<div class="tw"><table><thead><tr><th>Technique</th><th>Original</th><th>Paraphrase</th></tr></thead><tbody>
+<tr><td>Synonyms</td><td>Many people work from home.</td><td>A growing number of employees work remotely.</td></tr>
+<tr><td>Word form</td><td>Technology has developed rapidly.</td><td>The rapid development of technology…</td></tr>
+<tr><td>Structure</td><td>Governments should spend more on public transport.</td><td>More public money should be invested in public transport.</td></tr>
+</tbody></table></div>
+<h3>Thesis templates</h3>
+<ul class="tips"><li>Opinion: "While I accept that…, I believe that…"</li><li>Discussion: "This essay will examine both views before arguing that…"</li><li>Advantages: "Although this trend has certain drawbacks, I believe its benefits are more significant."</li><li>Problem/solution: "This essay will argue that the problem stems mainly from… and that it can be tackled by…"</li></ul>
+</section>
+
+<section id="task2-opinion" data-g="Task 2 essays" data-t="Opinion (agree/disagree)" hidden>
+<h1>Opinion essay</h1>
+<p class="lead">"To what extent do you agree or disagree?" You may agree fully, disagree fully, or partly agree. A partly-agree answer still needs a clear overall position.</p>
+<div class="task">Some people believe that university education should be free for all students. To what extent do you agree or disagree?</div>
+<div class="plan">
+<div class="b1"><b>Introduction</b><div>Paraphrase + partly agree: fees deter poorer students, but free for all is unfair and unsustainable.</div></div>
+<div class="b2"><b>Body 1</b><div>Concession: free education promotes equal opportunity.</div></div>
+<div class="b3"><b>Body 2</b><div>Main argument: burden on taxpayers, unfair, lower quality.</div></div>
+<div class="b4"><b>Body 3 + conclusion</b><div>Better solution: fees plus means-tested support. Restate position.</div></div>
+</div>
+<div class="sheet"><div class="hd"><span>Model answer · <b class="wcount"></b> words</span><button class="ann">Show structure</button></div>
+<p data-n="intro" style="--pc:var(--p1)">In many countries, students graduate with substantial debts, and this has led some to argue that higher education should be provided free of charge. <span class="k">While</span> I accept that tuition fees can deter talented students from poorer backgrounds, I believe that making university completely free for everyone is neither fair nor sustainable.</p>
+<p data-n="concede" style="--pc:var(--p2)">The strongest argument for free university education is that it promotes equal opportunity. When fees are high, young people from low-income families may choose not to study, regardless of their ability, simply because they fear debt. <span class="k">For instance</span>, a gifted student whose parents earn the minimum wage may decide that a degree is too risky an investment. <span class="k">This</span> wastes talent that could benefit society as a whole.</p>
+<p data-n="argue" style="--pc:var(--p3)"><span class="k">However</span>, removing fees entirely would place an enormous burden on public finances. Governments would have to fund universities through taxation, <span class="k">which</span> means that citizens who never attend university, including many lower-paid workers, would effectively be paying for the education of others who will go on to earn higher salaries. <span class="k">Moreover</span>, when funding is stretched, the quality of teaching and facilities often declines, which ultimately harms the very students the policy is meant to help.</p>
+<p data-n="solution" style="--pc:var(--p3)">A more balanced approach would be to combine moderate fees with generous support for those who need it. Means-tested grants, and loans that are repaid only once graduates earn above a certain income, would ensure that no capable student is excluded for financial reasons, <span class="k">while</span> those who benefit most from their degrees would still contribute to the cost.</p>
+<p data-n="conclude" style="--pc:var(--p4)"><span class="k">In conclusion</span>, although free higher education is an attractive idea, I disagree that it should be offered to all students. Targeted financial support is a fairer and more sustainable way of making university accessible to everyone.</p>
+</div>
+</section>
+
+<section id="task2-discussion" data-g="Task 2 essays" data-t="Discuss both views" hidden>
+<h1>Discussion essay</h1>
+<p class="lead">"Discuss both views and give your own opinion." Give each view a full, fair paragraph, and make your own opinion clear in the introduction and conclusion.</p>
+<div class="task">Some people think that children should start school as early as possible, while others believe they should not begin formal education until they are at least seven. Discuss both views and give your own opinion.</div>
+<div class="sheet"><div class="hd"><span>Model answer · <b class="wcount"></b> words</span><button class="ann">Show structure</button></div>
+<p data-n="intro" style="--pc:var(--p1)">The age at which children should begin formal schooling is a topic of considerable debate. <span class="k">While</span> some argue that an early start gives children an academic advantage, others believe that young children benefit more from play. In my view, delaying formal education until around the age of seven is the wiser option.</p>
+<p data-n="view 1" style="--pc:var(--p2)">Those in favour of an early start argue that young children are remarkably quick learners. Between the ages of three and six, they absorb language and basic concepts with ease, so introducing reading and numbers at this stage may give them a head start. <span class="k">In addition</span>, early schooling allows parents to return to work, which benefits both family incomes and the wider economy.</p>
+<p data-n="view 2" style="--pc:var(--p3)"><span class="k">On the other hand</span>, opponents point out that formal lessons can be unsuitable for very young children. Sitting still and following instructions for long periods does not come naturally at the age of four or five, and children who are pushed too early may develop a negative attitude towards learning. Play, <span class="k">by contrast</span>, develops creativity, social skills and emotional resilience, all of which are essential foundations for later success. It is also worth noting that in Finland, where children start school at seven, students still achieve strong results by their teenage years.</p>
+<p data-n="my view" style="--pc:var(--p3)"><span class="k">Having considered both sides</span>, I believe that the advantages of a later start outweigh the drawbacks. Early childhood is better spent in play-based settings, such as kindergartens, where children can learn through exploration rather than formal instruction, while parents still have access to childcare.</p>
+<p data-n="conclude" style="--pc:var(--p4)"><span class="k">In conclusion</span>, although starting school early may offer some short-term academic and economic benefits, I am convinced that children are better served by beginning formal education at about seven.</p>
+</div>
+<ul class="tips"><li>Report views with distance: "Those in favour argue…", "Opponents point out…".</li><li>Your opinion can be its own paragraph (as here) or woven into the view you agree with.</li></ul>
+</section>
+
+<section id="task2-advantages" data-g="Task 2 essays" data-t="Advantages and disadvantages" hidden>
+<h1>Advantages and disadvantages</h1>
+<p class="lead">If the question asks whether the advantages outweigh the disadvantages, it's asking for your opinion. Say which side is stronger, and why.</p>
+<div class="task">Nowadays, many people work from home rather than in an office. Do the advantages of this outweigh the disadvantages?</div>
+<div class="sheet"><div class="hd"><span>Model answer · <b class="wcount"></b> words</span><button class="ann">Show structure</button></div>
+<p data-n="intro" style="--pc:var(--p1)">Over the past few years, working from home has become common in many industries. <span class="k">Although</span> this trend has certain drawbacks, I believe that its benefits are more significant for both employees and employers.</p>
+<p data-n="advantages" style="--pc:var(--p2)">The most obvious advantage of remote work is the time and money it saves. Employees no longer have to spend hours commuting, <span class="k">which</span> reduces stress and gives them more time for their families and personal interests. For employers, the shift means they can rent smaller offices and recruit talented staff from a much wider area, rather than only from people living near the workplace. There is <span class="k">also</span> an environmental benefit, since fewer commuters means less traffic and lower carbon emissions.</p>
+<p data-n="disadvantages" style="--pc:var(--p3)"><span class="k">Nevertheless</span>, working from home is not without its problems. Many people find it difficult to separate their professional and private lives when their living room is also their office, and some end up working longer hours <span class="k">as a result</span>. <span class="k">Furthermore</span>, remote employees can feel isolated, and the lack of face-to-face contact may make teamwork and the training of new staff less effective.</p>
+<p data-n="weigh up" style="--pc:var(--p3)"><span class="k">However</span>, these disadvantages can largely be managed. Companies can set clear rules about working hours, and many organisations now use a hybrid model in which staff come into the office one or two days a week for meetings and collaboration. <span class="k">In this way</span>, the social benefits of the office are retained without the daily commute.</p>
+<p data-n="conclude" style="--pc:var(--p4)"><span class="k">In conclusion</span>, while working from home can lead to isolation and blurred boundaries between work and home life, these issues can be addressed through sensible policies. <span class="k">Therefore</span>, I believe the advantages of remote work clearly outweigh its disadvantages.</p>
+</div>
+</section>
+
+<section id="task2-problem" data-g="Task 2 essays" data-t="Problem and solution" hidden>
+<h1>Problem and solution (causes and solutions)</h1>
+<p class="lead">Name two clear causes or problems in one paragraph, then give solutions that directly answer them in the next. Matching is what earns a high Task Response.</p>
+<div class="task">In many cities, traffic congestion is becoming a serious problem. What are the causes of this problem, and what measures could be taken to solve it?</div>
+<div class="sheet"><div class="hd"><span>Model answer · <b class="wcount"></b> words</span><button class="ann">Show structure</button></div>
+<p data-n="intro" style="--pc:var(--p1)">Traffic congestion has become a daily reality in many of the world's cities, wasting time and polluting the air. This essay will argue that the problem stems mainly from rising car ownership and poor public transport, and that it can be tackled through investment in alternatives and financial measures that discourage driving.</p>
+<p data-n="causes" style="--pc:var(--p2)">The primary cause of congestion is the rapid growth in the number of private vehicles. As incomes rise, more families can afford a car, and many see it as a symbol of status as well as a convenience. Urban road networks, many of <span class="k">which</span> were designed decades ago, simply cannot accommodate this volume of traffic. <span class="k">A second cause</span> is inadequate public transport. Where buses are slow, unreliable or overcrowded, commuters have little choice but to drive, which <span class="k">in turn</span> adds to the congestion.</p>
+<p data-n="solutions" style="--pc:var(--p3)"><span class="k">To address these problems</span>, governments should first make public transport a genuinely attractive alternative. Building metro lines and introducing dedicated bus lanes would allow people to travel quickly and predictably, encouraging them to leave their cars at home. Cities could also promote cycling by creating safe, separated cycle paths. <span class="k">In addition</span>, authorities could introduce congestion charges, which require drivers to pay a fee to enter the city centre at peak times. London and Singapore have both used such schemes to reduce traffic in their central areas, and the revenue raised can be reinvested in public transport.</p>
+<p data-n="conclude" style="--pc:var(--p4)"><span class="k">In conclusion</span>, traffic congestion is largely the result of increasing car ownership combined with insufficient public transport. A combination of improved transport networks and road pricing would go a long way towards solving this growing urban problem.</p>
+</div>
+</section>
+
+<section id="task2-two-part" data-g="Task 2 essays" data-t="Two-part question" hidden>
+<h1>Two-part (direct) question</h1>
+<p class="lead">Two questions, two body paragraphs. Answer both directly in the introduction so the examiner sees your answers at once.</p>
+<div class="task">These days, many people choose to buy second-hand items rather than new ones. Why is this the case? Is this a positive or negative development?</div>
+<div class="sheet"><div class="hd"><span>Model answer · <b class="wcount"></b> words</span><button class="ann">Show structure</button></div>
+<p data-n="intro" style="--pc:var(--p1)">In recent years, buying second-hand goods, from clothes to furniture and electronics, has become increasingly popular. This essay will explain the reasons for this trend and argue that it is a largely positive development.</p>
+<p data-n="question 1" style="--pc:var(--p2)">There are two main reasons why people are turning to used goods. <span class="k">The first</span> is financial. With the cost of living rising in many countries, second-hand items offer a way to obtain good-quality products at a fraction of their original price. <span class="k">The second reason</span> is the growth of online marketplaces and resale apps, which have made buying used goods far more convenient than in the past. <span class="k">Instead of</span> searching through charity shops, buyers can now browse thousands of items on their phones and have them delivered to their door.</p>
+<p data-n="question 2" style="--pc:var(--p3)">In my opinion, this trend is mostly beneficial. <span class="k">Above all</span>, it is good for the environment. Every item that is reused is one less product that needs to be manufactured, which saves raw materials and energy and reduces the amount of waste sent to landfill. Clothing is a good example: wearing a garment for longer means fewer new ones need to be made. Buying second-hand <span class="k">also</span> helps households save money, which they can spend on other priorities.</p>
+<p data-n="concede" style="--pc:var(--p3)"><span class="k">Admittedly</span>, there are some drawbacks. Used electrical goods may be less safe or reliable, and buyers rarely receive a warranty. <span class="k">However</span>, these risks can be reduced by purchasing from reputable sellers who test their products.</p>
+<p data-n="conclude" style="--pc:var(--p4)"><span class="k">In conclusion</span>, people are buying second-hand items mainly to save money and because online platforms make it easy to do so. Given the clear environmental and financial benefits, I believe this is a positive development.</p>
+</div>
+</section>
+
+<!-- VOCAB TRAINER -->
+<section id="vocabulary" data-g="Language toolkit" data-t="Vocabulary trainer (B2)" hidden>
+<h1>B2 vocabulary trainer</h1>
+<p class="lead"><span id="vN">190</span> words across 15 common IELTS Writing topics, plus essay words, with Vietnamese meanings. Học bằng thẻ từ (flashcards), điền từ vào chỗ trống, hoặc dịch sang tiếng Việt. Your progress is saved in this browser.</p>
+<div class="vstat"><span id="vProg"></span><span class="meter"><i id="vBar" style="width:0"></i></span><button class="btn" id="vReset">Reset progress</button></div>
+<div class="chips" id="vTopics" aria-label="Topic"></div>
+<div class="tabs" role="tablist" id="vTabs">
+<button role="tab" data-m="cards" aria-selected="true">Flashcards</button>
+<button role="tab" data-m="vi2en">Fill the gap (Việt → Anh)</button>
+<button role="tab" data-m="en2vi">Translate (Anh → Việt)</button>
+<button role="tab" data-m="list">Word list</button>
+</div>
+<div id="vPane"></div>
+</section>
+
+<!-- LINKING -->
+<section id="linking" data-g="Language toolkit" data-t="Linking words" hidden>
+<h1>Linking words and cohesion</h1>
+<p class="lead">Coherence and Cohesion rewards linkers that fit the logic, not the number of linkers. Band 7 writers also connect ideas with referencing words like <i>this</i>, <i>which</i> and <i>such</i>.</p>
+<div class="tw"><table class="stack"><thead><tr><th>Function</th><th>Between sentences</th><th>Inside a sentence</th></tr></thead><tbody>
+<tr><td>Adding</td><td>Furthermore, · Moreover, · In addition, · Also,</td><td>and · as well as · not only… but also</td></tr>
+<tr><td>Contrast</td><td>However, · Nevertheless, · On the other hand, · In contrast,</td><td>although · while · whereas · despite + noun</td></tr>
+<tr><td>Cause and effect</td><td>Therefore, · As a result, · Consequently, · For this reason,</td><td>because · since · as · due to + noun · which leads to</td></tr>
+<tr><td>Examples</td><td>For example, · For instance, · To illustrate,</td><td>such as · including · a case in point is</td></tr>
+<tr><td>Concession</td><td>Admittedly, · Granted, · It is true that…</td><td>even though · although</td></tr>
+<tr><td>Emphasis</td><td>Indeed, · In fact, · Above all, · Most importantly,</td><td>particularly · especially</td></tr>
+<tr><td>Sequence</td><td>First, · Then, · Following this, · Finally,</td><td>after · before · once · until</td></tr>
+<tr><td>Concluding</td><td>In conclusion, · To sum up, · Overall,</td><td></td></tr>
+</tbody></table></div>
+<h3>Referencing: avoid repeating nouns</h3>
+<div class="cols">
+<div class="card"><h4>Repetitive</h4>Many people buy second-hand clothes. Second-hand clothes are cheaper. Second-hand clothes are also better for the environment.</div>
+<div class="card b3"><h4>Cohesive</h4>Many people buy second-hand clothes, <mark>which</mark> are cheaper than new ones. <mark>This choice</mark> is also better for the environment.</div>
+</div>
+<h3>Common linker mistakes</h3>
+<ul class="tips"><li>"On the other hand" introduces the opposite side, not just another point. Don't use it for addition.</li><li>"Besides" is informal; prefer "In addition" in essays.</li><li>"Although… but" is wrong. Use one: "Although it is cheap, it is slow."</li><li>"Despite" takes a noun or -ing: "despite the cost", "despite being cheap", never "despite it is cheap".</li><li>Don't start every sentence with a linker. Two or three per paragraph is plenty.</li></ul>
+</section>
+
+<!-- GRAMMAR -->
+<section id="grammar" data-g="Language toolkit" data-t="Grammar for Band 7" hidden>
+<h1>Grammar for Band 7</h1>
+<p class="lead">Band 7 needs a variety of complex structures and many error-free sentences. Accuracy beats complexity: one correct complex sentence is worth more than three broken ones.</p>
+<div class="tw"><table class="stack"><thead><tr><th>Structure</th><th>Example</th></tr></thead><tbody>
+<tr><td>Relative clause</td><td>Students <b>who work part-time</b> often learn useful skills.</td></tr>
+<tr><td>Non-defining relative</td><td>Coal, <b>which was the main source in 1990</b>, fell to 18%.</td></tr>
+<tr><td>Conditional</td><td><b>If governments invested</b> in public transport, fewer people <b>would drive</b>.</td></tr>
+<tr><td>Passive</td><td>The glass <b>is melted</b> at 1,500°C. New laws <b>should be introduced</b>.</td></tr>
+<tr><td>Participle clause</td><td><b>Having considered both sides</b>, I believe… / <b>Starting from almost zero</b>, India…</td></tr>
+<tr><td>Concession</td><td><b>Although</b> remote work saves time, it can be isolating.</td></tr>
+<tr><td>Nominalisation</td><td>Prices increased sharply → <b>The sharp increase in prices</b> led to…</td></tr>
+<tr><td>Cleft sentence</td><td><b>What concerns many parents is</b> the amount of time children spend online.</td></tr>
+<tr><td>Modals for hedging</td><td>This <b>may</b> lead to… / It <b>could be argued that</b>…</td></tr>
+</tbody></table></div>
+<h3>Punctuation rules that cost marks</h3>
+<ul class="tips"><li><b>Comma splice:</b> "Cars are expensive, many people take the bus." Use a full stop, a semicolon, or a linker: "Cars are expensive, so many people take the bus."</li><li>Comma after a fronted linker or clause: "However, …", "Although it is cheap, …".</li><li>No comma before "that": "I believe that…".</li><li>Commas around non-defining clauses: "My city, which is very old, …".</li></ul>
+<h3>Articles and countables</h3>
+<ul class="tips"><li>General plurals and uncountables take no article: "<i>Technology</i> affects <i>children</i>", not "The technology affects the children".</li><li>Singular countable nouns need an article: "<i>a</i> car", "<i>the</i> government".</li><li>Uncountable: information, advice, research, equipment, knowledge, traffic, pollution, homework. Never "informations", "an advice".</li><li>"The number of + plural" (countable) vs "the amount of + uncountable".</li></ul>
+</section>
+
+<!-- MISTAKES -->
+<section id="mistakes" data-g="Language toolkit" data-t="Common mistakes" hidden>
+<h1>Common mistakes and how to fix them</h1>
+<p class="lead">These errors appear in a great many Band 5 and 6 scripts. Fixing them is often the fastest way to Band 6.5 or 7.</p>
+<div id="mistakeList"></div>
+</section>
+
+<!-- EXAM -->
+<section id="exam" data-g="Exam and practice" data-t="Exam-day strategy" hidden>
+<h1>Exam-day strategy</h1>
+<p class="lead">Many candidates lose a band through timing, not language. Do Task 2 first if you tend to run out of time: it counts double.</p>
+<div class="plan">
+<div class="b2"><b>0–40 min</b><div>Task 2: 3 min analysing, 5 min planning, 28 min writing, 4 min checking.</div></div>
+<div class="b3"><b>40–60 min</b><div>Task 1: 2 min finding the key features, 15 min writing, 3 min checking.</div></div>
+</div>
+<h3>Before you hand in</h3>
+<ul class="tips">
+<li>Have I answered every part of the question (every bullet point in a letter)?</li>
+<li>Is my position the same in the introduction and conclusion?</li>
+<li>Academic Task 1: is there an overview, without numbers?</li>
+<li>Does each body paragraph have one clear central idea?</li>
+<li>Subject-verb agreement, articles, plurals, tenses, spelling.</li>
+<li>Word count: at least 150 and 250. Paper test: count words in one line and multiply by the number of lines.</li>
+</ul>
+<h3>Paper or computer?</h3>
+<p>On computer, the word count is shown and editing is easy, but there is no spell-checker. On paper, write clearly, leave a line between paragraphs, and cross out neatly. Both are marked the same way.</p>
+<h3>A four-week study plan</h3>
+<div class="tw"><table class="stack"><thead><tr><th>Week</th><th>Learn</th><th>Practise</th></tr></thead><tbody>
+<tr><td>1</td><td>Marking criteria, Task 1 plan, line and bar charts</td><td>Two Task 1 answers; 20 vocabulary cards a day</td></tr>
+<tr><td>2</td><td>Task 2 plan, opinion and discussion essays, linking words</td><td>Two Task 2 essays with AI feedback; rewrite one</td></tr>
+<tr><td>3</td><td>Pies, tables, processes, maps (or letters); remaining essay types; grammar</td><td>Two of each task, timed</td></tr>
+<tr><td>4</td><td>Common mistakes review</td><td>Three full 60-minute tests; compare your band estimates</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- SELF TEST -->
+<section id="self-test" data-g="Exam and practice" data-t="Self-test · Tự kiểm tra" hidden>
+<h1>Self-test · Tự kiểm tra</h1>
+<p class="lead">Làm bài như thi thật: nhận một đề ngẫu nhiên, viết trong thời gian giới hạn, rồi bấm <b>Hoàn thành</b> để AI chấm điểm. Điểm chỉ hiện sau khi bạn nộp bài.</p>
+<div id="stBox"></div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback" data-g="Exam and practice" data-t="AI essay feedback" hidden style="max-width:1200px">
+<h1>Get your writing marked</h1>
+<p class="lead">Paste a task and your answer. Claude estimates a band for each criterion and shows what to fix first. For an exam-style test with a random question, try <a href="#self-test">Self-test</a>.</p>
+<div class="fb">
+<div>
+<label for="ftype">Task</label>
+<select id="ftype">
+<option value="t2">Task 2 essay</option>
+<option value="a1">Academic Task 1 (chart, table, process, map)</option>
+<option value="g1">General Training Task 1 (letter)</option>
+</select>
+<label for="fq">Question</label>
+<textarea id="fq" rows="3" placeholder="Paste the task question here"></textarea>
+<p class="note" id="fa1note" hidden>For Academic Task 1, describe the main numbers from the chart in the question box so they can be checked.</p>
+<label for="essay">Your answer</label>
+<textarea id="essay" placeholder="Write or paste your answer here"></textarea>
+<div class="wc"><span id="wc">0 words</span><span class="timer"><b id="tm">40:00</b><button class="btn" id="tStart">Start timer</button><button class="btn" id="tReset">Reset</button></span></div>
+<div class="row"><button class="btn red" id="go">Get feedback</button><button class="btn" id="ex">Load an example essay</button><button class="btn" id="clr">Clear</button></div>
+<p class="note">Your draft is kept in this browser. Bands are an estimate for practice, not an official IELTS score.</p>
+</div>
+<div class="out" id="out" aria-live="polite">
+<h3 style="margin-top:0">Your feedback appears here</h3>
+<p>You'll get:</p>
+<ul class="tips"><li>An overall band and a band for each of the four criteria</li><li>Strengths and specific improvements for each criterion</li><li>Corrections of your most important errors</li><li>Better word choices, and one paragraph rewritten at a higher level</li></ul>
+<div id="hist"></div>
+</div>
+</div>
+</section>
+
+</main>
+</div>
+
+<script src="js/ai.js"></script>
+<script src="js/writing.js"></script>
+<script src="js/shell.js"></script>
+</body>
+</html>
