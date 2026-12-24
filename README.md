@@ -35,7 +35,7 @@ Khi đã cấu hình, người dùng phải đăng ký hoặc đăng nhập mớ
 
 1. Tạo dự án miễn phí tại https://supabase.com.
 2. Mở **SQL Editor**, dán toàn bộ file `supabase.sql` và bấm **Run**.
-3. Vào **Authentication → Sign In / Providers → Email**, tắt **Confirm email** để đăng ký xong là dùng được ngay. Nếu muốn giữ xác nhận email, đặt **Authentication → URL Configuration → Site URL** thành địa chỉ website của bạn.
+3. Vào **Authentication → Sign In / Providers → Email**, đặt độ dài mật khẩu tối thiểu 8. Nếu website mở cho nhiều người, bật **Confirm email** và đặt **Authentication → URL Configuration → Site URL** thành địa chỉ website; nếu chỉ dùng riêng, có thể tắt **Confirm email** để đăng ký xong là dùng được ngay.
 4. Vào **Project Settings → API**, copy **Project URL** và khoá **anon / publishable** vào `js/config.js`. Không dùng khoá `service_role` / `secret`.
 5. Commit và push để Render deploy lại.
 
@@ -56,7 +56,7 @@ Khi chạy trên máy hoặc trên Render, phần chấm bài và dịch cần *
 
 Nếu chưa có key, trang Writing sẽ tạo sẵn prompt để bạn sao chép và dán vào Claude.
 
-> **Bảo mật:** key chỉ được lưu trong trình duyệt của bạn (localStorage), không nằm trong mã nguồn. Đừng cài key trên máy dùng chung, đừng ghi key vào file và đừng chia sẻ cho người khác.
+> **Bảo mật:** key chỉ nằm trong trình duyệt của bạn, không nằm trong mã nguồn. Mặc định key bị xoá khi đóng tab; chỉ lưu lâu dài nếu bạn chọn **Ghi nhớ trên máy này** (đừng chọn trên máy dùng chung). Đừng ghi key vào file hay chia sẻ cho người khác.
 
 Model đang dùng khai báo ở biến `MODEL` trong `js/ai.js`.
 
@@ -69,12 +69,19 @@ Model đang dùng khai báo ở biến `MODEL` trong `js/ai.js`.
 
 ```
 ielts-website/
+├── README.md
+├── render.yaml           Cấu hình deploy và header bảo mật cho Render
+├── supabase.sql          Tạo bảng tiến độ trên Supabase
 ├── index.html            Writing
 ├── speaking.html         Speaking
 ├── css/
 │   ├── style.css         Giao diện chung: màu, font, header, sidebar, nút, thẻ
 │   └── speaking.css      Phần riêng của Speaking
 └── js/
+    ├── lock.js           Ẩn nội dung đến khi đăng nhập
+    ├── config.js         Thông tin Supabase (để trống = chế độ demo)
+    ├── auth.js           Trang giới thiệu, đăng nhập, đồng bộ tiến độ
+    ├── local-accounts.js Tài khoản demo lưu trong trình duyệt
     ├── shell.js          Nút chuyển Writing / Speaking
     ├── ai.js             API key, Claude API, micro, giọng đọc
     ├── writing.js        Logic Writing
@@ -103,5 +110,5 @@ Tiến độ, bài viết nháp và lịch sử thi thử lưu trong trình duy�
 - CSP chặn script lạ (`index.html`, `speaking.html`, `render.yaml`). Thêm dịch vụ bên ngoài thì phải cập nhật cả ba chỗ.
 - Thư viện Supabase được khoá phiên bản và kiểm tra mã băm (SRI). Nâng phiên bản thì phải đổi cả `integrity`.
 - API key Claude mặc định chỉ tồn tại đến khi đóng tab.
-- Trong Supabase nên: bật **Confirm email**, đặt độ dài mật khẩu tối thiểu 8, bật CAPTCHA nếu công khai link.
+- Trong Supabase, nếu công khai link thì nên bật thêm CAPTCHA.
 - Website là trang tĩnh: đăng nhập bảo vệ tiến độ học, không che được nội dung bài học.
