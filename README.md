@@ -106,6 +106,7 @@ Tiến độ, bài viết nháp và lịch sử thi thử lưu trong trình duy�
 
 - Chưa đăng nhập thì chỉ thấy trang giới thiệu (form đăng nhập, số liệu, tính năng, thẻ từ vựng lật được; hiệu ứng tự tắt nếu máy bật chế độ hạn chế chuyển động). Đăng nhập xong mới vào được bài học; nút **Đăng xuất** nằm trên thanh đầu trang.
 - Khi `js/config.js` còn trống (kể cả sau khi deploy), website chạy **chế độ demo** (`js/local-accounts.js`): tài khoản chỉ lưu trong trình duyệt, không phải tài khoản thật.
+- Khi nối Supabase sau này: đăng ký bằng **đúng email đã dùng ở bản demo**, trên cùng trình duyệt và địa chỉ, thì tiến độ demo được chuyển lên database.
 
 ## Bảo mật
 

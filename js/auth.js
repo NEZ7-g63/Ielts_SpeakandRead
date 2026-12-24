@@ -61,9 +61,13 @@
     const { data: row, error } = await db.from('progress').select('data').eq('user_id', user.id).maybeSingle();
     if (error) throw error;
     const local = snapshot(), owner = localStorage.getItem('ielts.owner'), cloud = row ? row.data : null;
-    const other = owner && owner !== user.id;
+    /* tài khoản demo cùng email trên máy này được tính là của chính người đó, để tiến độ theo sang database */
+    const demoId = 'local:' + (user.email || '').toLowerCase();
+    const other = owner && owner !== user.id && owner !== demoId;
+    let demo = {};
+    try { demo = JSON.parse(localStorage.getItem('local-demo.data.' + demoId)).data || {} } catch (e) {}
     let next;
-    if (!cloud) next = other ? {} : local;
+    if (!cloud) next = other ? demo : { ...demo, ...local };
     else if (owner !== user.id) next = cloud;
     else {
       const old = base();
