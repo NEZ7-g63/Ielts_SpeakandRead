@@ -1,7 +1,6 @@
-/* Đăng ký / đăng nhập bằng Supabase và đồng bộ tiến độ học giữa các thiết bị. */
+/* Đăng ký / đăng nhập (Supabase, hoặc chế độ thử trên máy) và đồng bộ tiến độ học giữa các thiết bị. */
 (() => {
   const cfg = window.IELTS_CONFIG || {};
-  if (!cfg.supabaseUrl || !cfg.supabaseKey) return;
 
   /* API key của Claude không bao giờ được gửi lên máy chủ */
   const LOCAL_ONLY = ['ielts-api-key', 'ielts.owner', 'ielts.base'];
@@ -14,23 +13,35 @@
   };
   const base = () => { try { return JSON.parse(localStorage.getItem('ielts.base')) || {} } catch (e) { return {} } };
 
-  /* ---- màn hình đăng nhập ---- */
+  /* ---- trang giới thiệu + đăng nhập (chưa đăng nhập thì chỉ thấy trang này) ---- */
   const gate = document.createElement('div');
-  gate.className = 'keydlg gate';
-  gate.innerHTML = `<form><h3>IELTS Study</h3><p class="note" id="authMsg">Đang kiểm tra tài khoản…</p>
+  gate.className = 'gate';
+  gate.innerHTML = `<header class="top"><span class="brand">IELTS Study</span><span class="sp"></span><button type="button" class="tbtn hot" id="authGo">Đăng nhập</button></header>
+<div class="intro"><section><h1>Luyện IELTS Writing và Speaking</h1>
+<p>Học cấu trúc bài, xem bài mẫu, luyện từ vựng và thi thử. Tiến độ được lưu theo tài khoản của bạn.</p>
+<h3>Writing</h3><p>Task 1 (Academic và General Training), các dạng Task 2, từ vựng band B2, tự kiểm tra và chấm bài bằng AI.</p>
+<h3>Speaking</h3><p>Câu hỏi và câu trả lời mẫu cho Part 1, 2, 3 theo chủ đề, luyện nói và thi thử.</p></section>
+<form><h2>Đăng nhập</h2><p class="note" id="authMsg" role="status">Đang kiểm tra tài khoản…</p>
 <div id="authFields" hidden><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required>
 <label for="authPass">Mật khẩu (ít nhất 6 ký tự)</label><input id="authPass" type="password" autocomplete="current-password" minlength="6" required>
-<div class="row"><button type="button" class="btn" id="authUp">Tạo tài khoản</button><button type="submit" class="btn red">Đăng nhập</button></div></div></form>`;
+<div class="row"><button type="submit" class="btn red">Đăng nhập</button><button type="button" class="btn" id="authUp">Tạo tài khoản</button></div></div>
+<p class="note" id="authLocal" hidden>Chế độ thử trên máy: tài khoản chỉ lưu trong trình duyệt này, chưa phải tài khoản thật.</p></form></div>`;
   document.body.append(gate);
-  const page = [...document.body.children].filter(el => el !== gate);
-  const lock = on => { gate.hidden = !on; page.forEach(el => { el.inert = on }) };
+  const lock = on => { gate.hidden = !on; document.documentElement.classList.toggle('locked', on) };
   lock(true);
   const $ = id => gate.querySelector('#' + id);
   const say = text => { $('authMsg').textContent = text };
   const showForm = text => { lock(true); $('authFields').hidden = false; say(text) };
+  $('authGo').onclick = () => $('authEmail').focus();
 
-  if (!window.supabase) { say('Không tải được phần đăng nhập. Kiểm tra mạng rồi tải lại trang.'); return }
-  const db = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
+  let db;
+  if (cfg.supabaseUrl && cfg.supabaseKey) {
+    if (!window.supabase) { say('Không tải được phần đăng nhập. Kiểm tra mạng rồi tải lại trang.'); return }
+    db = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
+  } else if (['localhost', '127.0.0.1', ''].includes(location.hostname)) {
+    db = window.localAccounts();
+    $('authLocal').hidden = false;
+  } else { say('Website chưa được cấu hình tài khoản nên chưa đăng nhập được.'); return }
   let user = null, running = null, timer = null;
 
   /* Gộp theo từng mục: mục nào đổi trên máy này từ lần đồng bộ trước thì giữ, còn lại lấy trên mạng. */
@@ -80,8 +91,8 @@
   function addAccountButton() {
     if (document.querySelector('.acct')) return;
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'btn acct';
-    b.textContent = 'Đăng xuất · ' + user.email;
+    b.type = 'button'; b.className = 'tbtn acct'; b.title = user.email;
+    b.textContent = 'Đăng xuất';
     b.onclick = async () => {
       b.disabled = true;
       try { await sync() } catch (e) {
@@ -93,7 +104,7 @@
       ['ielts.owner', 'ielts.base', 'ielts-api-key'].forEach(k => localStorage.removeItem(k));
       location.replace('index.html');
     };
-    document.getElementById('side').prepend(b);
+    document.querySelector('body > .top').append(b);
   }
 
   const explain = e => /invalid login/i.test(e.message) ? 'Email hoặc mật khẩu chưa đúng.' : /already registered/i.test(e.message) ? 'Email này đã có tài khoản, hãy bấm Đăng nhập.' : 'Không thực hiện được: ' + e.message;
