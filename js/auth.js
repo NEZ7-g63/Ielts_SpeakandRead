@@ -18,7 +18,7 @@
   gate.className = 'gate';
   gate.innerHTML = `<div class="x-bar" aria-hidden="true"></div>
 <header class="top"><span class="brand">IELTS Study</span><span class="sp"></span><button type="button" class="tbtn hot" id="authGo">Đăng nhập</button></header>
-<div class="x-hero"><i class="x-blob x-b1"></i><i class="x-blob x-b2"></i>
+<div class="x-hero">
 <div><p class="x-tag x-up" style="--d:0s">Writing · Speaking</p>
 <h1 class="x-up" style="--d:.08s">Luyện IELTS để đạt <span class="x-mark">Band 7</span></h1>
 <p class="x-lead x-up" style="--d:.16s">Nắm cấu trúc bài, xem bài mẫu, luyện từ vựng và thi thử trong cùng một nơi. Tiến độ được lưu theo tài khoản của bạn.</p>

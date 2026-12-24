@@ -6,8 +6,6 @@
 .x-bar{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:30}
 .x-hero,.x-sec{max-width:1080px;margin:0 auto;padding:48px max(4vw,16px)}
 .x-hero{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;min-height:calc(100vh - 70px)}
-.x-blob{position:absolute;width:320px;height:320px;border-radius:50%;filter:blur(80px);opacity:.28;z-index:-1;animation:x-float 12s ease-in-out infinite alternate}
-.x-b1{background:#5b6cff;top:2%;left:-8%}.x-b2{background:#ff6f62;bottom:2%;right:-4%;animation-delay:-6s}
 .x-tag{color:var(--red);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0}
 .x-lead{color:var(--mut);font-size:20px;max-width:36ch}
 .x-mark{background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 88%/0 38%;animation:x-mark .8s .7s ease forwards;white-space:nowrap}
@@ -43,6 +41,5 @@
 @keyframes x-mark{to{background-size:100% 38%}}
 @keyframes x-draw{to{width:var(--w)}}
 @keyframes x-stamp{from{opacity:0;transform:scale(2.4) rotate(-30deg)}to{opacity:1;transform:rotate(-10deg)}}
-@keyframes x-float{to{transform:translate(50px,35px) scale(1.12)}}
 @media(max-width:760px){.x-hero,.x-try{grid-template-columns:1fr}.x-hero{min-height:0}.x-stats{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.gate *{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
