@@ -29,6 +29,23 @@ Font chữ được tải từ Google Fonts, nên khi không có mạng trang s�
 
 Dữ liệu học tập và API key trên trang Render được lưu riêng, không dùng chung với bản chạy `localhost`.
 
+## Tài khoản và đồng bộ tiến độ (Supabase)
+
+Khi đã cấu hình, người dùng phải đăng ký hoặc đăng nhập mới dùng được website, và tiến độ được đồng bộ giữa các thiết bị. Nếu `js/config.js` để trống, website chạy không cần tài khoản.
+
+1. Tạo dự án miễn phí tại https://supabase.com.
+2. Mở **SQL Editor**, dán toàn bộ file `supabase.sql` và bấm **Run**.
+3. Vào **Authentication → Sign In / Providers → Email**, tắt **Confirm email** để đăng ký xong là dùng được ngay. Nếu muốn giữ xác nhận email, đặt **Authentication → URL Configuration → Site URL** thành địa chỉ website của bạn.
+4. Vào **Project Settings → API**, copy **Project URL** và khoá **anon / publishable** vào `js/config.js`. Không dùng khoá `service_role` / `secret`.
+5. Commit và push để Render deploy lại.
+
+Lưu ý:
+- Đăng nhập bảo vệ **tiến độ học** của từng người. Nội dung bài học vẫn là file tĩnh, người biết kỹ thuật có thể xem mà không cần đăng nhập.
+- Ai cũng tự đăng ký được. Muốn đóng đăng ký, tắt **Allow new users to sign up** trong Supabase.
+- Chưa có chức năng quên mật khẩu.
+- API key của Claude không được gửi lên Supabase; đăng xuất sẽ xoá key khỏi trình duyệt.
+- Gói miễn phí của Supabase có thể tạm dừng dự án khi lâu không dùng; vào dashboard để bật lại.
+
 ## Tính năng AI
 
 Khi chạy trên máy hoặc trên Render, phần chấm bài và dịch cần **Claude API key** (tính phí theo lượng dùng, tách biệt với gói Claude.ai).
@@ -74,4 +91,4 @@ ielts-website/
 
 ## Lưu dữ liệu
 
-Tiến độ, bài viết nháp và lịch sử thi thử lưu trong trình duyệt. Đổi trình duyệt, đổi máy hoặc xoá dữ liệu duyệt web thì các dữ liệu này không còn.
+Tiến độ, bài viết nháp và lịch sử thi thử lưu trong trình duyệt. Nếu đã cấu hình Supabase, dữ liệu này được đồng bộ theo tài khoản; nếu chưa, đổi máy hoặc xoá dữ liệu duyệt web sẽ mất.

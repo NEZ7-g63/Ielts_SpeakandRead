@@ -196,3 +196,9 @@ table{font-size:13.5px}th,td{padding:6px 5px}
 @media(max-width:480px){.top .tbtn.hot{display:none}}
 .keybtn{position:sticky;bottom:0}
 @media(max-width:360px){.top{gap:6px;padding-inline:10px}.switch a{padding:0 7px;font-size:14px}.top .tbtn{padding:8px}}
+
+/* account */
+.gate{background:var(--deep);z-index:100}
+.gate form{background:var(--bg);color:var(--ink);border-radius:14px;padding:24px;max-width:420px;width:100%}
+.gate input{margin-bottom:4px}
+.acct{width:100%;margin-bottom:12px;font-size:14px;overflow-wrap:anywhere}
