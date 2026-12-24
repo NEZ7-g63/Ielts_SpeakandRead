@@ -16,23 +16,35 @@
   /* ---- trang giới thiệu + đăng nhập (chưa đăng nhập thì chỉ thấy trang này) ---- */
   const gate = document.createElement('div');
   gate.className = 'gate';
-  gate.innerHTML = `<header class="top"><span class="brand">IELTS Study</span><span class="sp"></span><button type="button" class="tbtn hot" id="authGo">Đăng nhập</button></header>
-<div class="intro"><section><h1>Luyện IELTS Writing và Speaking</h1>
-<p>Học cấu trúc bài, xem bài mẫu, luyện từ vựng và thi thử. Tiến độ được lưu theo tài khoản của bạn.</p>
-<h3>Writing</h3><p>Task 1 (Academic và General Training), các dạng Task 2, từ vựng band B2, tự kiểm tra và chấm bài bằng AI.</p>
-<h3>Speaking</h3><p>Câu hỏi và câu trả lời mẫu cho Part 1, 2, 3 theo chủ đề, luyện nói và thi thử.</p></section>
-<form><h2>Đăng nhập</h2><p class="note" id="authMsg" role="status">Đang kiểm tra tài khoản…</p>
+  gate.innerHTML = `<div class="x-bar" aria-hidden="true"></div>
+<header class="top"><span class="brand">IELTS Study</span><span class="sp"></span><button type="button" class="tbtn hot" id="authGo">Đăng nhập</button></header>
+<div class="x-hero"><i class="x-blob x-b1"></i><i class="x-blob x-b2"></i>
+<div><p class="x-tag x-up" style="--d:0s">Writing · Speaking</p>
+<h1 class="x-up" style="--d:.08s">Luyện IELTS để đạt <span class="x-mark">Band 7</span></h1>
+<p class="x-lead x-up" style="--d:.16s">Nắm cấu trúc bài, xem bài mẫu, luyện từ vựng và thi thử trong cùng một nơi. Tiến độ được lưu theo tài khoản của bạn.</p>
+<p class="x-up" style="--d:.24s"><button type="button" class="btn x-more">Xem có gì bên trong ↓</button></p></div>
+<form class="x-up" style="--d:.2s"><h2>Đăng nhập</h2><p class="note" id="authMsg" role="status">Đang kiểm tra tài khoản…</p>
 <div id="authFields" hidden><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required>
 <label for="authPass">Mật khẩu (tài khoản mới: ít nhất 8 ký tự, có chữ và số)</label><input id="authPass" type="password" autocomplete="current-password" minlength="6" required>
 <div class="row"><button type="submit" class="btn red">Đăng nhập</button><button type="button" class="btn" id="authUp">Tạo tài khoản</button></div></div>
-<p class="note" id="authLocal" hidden>Bản demo: tài khoản chỉ lưu trong trình duyệt này, chưa phải tài khoản thật. Đừng dùng mật khẩu thật của bạn.</p></form></div>`;
+<p class="note" id="authLocal" hidden>Bản demo: tài khoản chỉ lưu trong trình duyệt này, chưa phải tài khoản thật. Đừng dùng mật khẩu thật của bạn.</p></form></div>
+<div class="x-sec x-stats x-reveal"><div><b data-count="12">12</b><span>chủ đề Speaking</span></div><div><b data-count="15">15</b><span>chủ đề từ vựng</span></div><div><b data-count="190">190</b><span>từ vựng B2</span></div><div><b data-count="3">3</b><span>Part Speaking</span></div></div>
+<div class="x-sec x-features"><h2 class="x-reveal">Học gì ở đây?</h2><div class="x-grid">
+<article class="x-card x-reveal"><i>✍️</i><h3>Writing</h3><p>Task 1, thư General Training và các dạng Task 2, kèm dàn ý và bài mẫu có chú thích.</p></article>
+<article class="x-card x-reveal"><i>🎙️</i><h3>Speaking</h3><p>Câu trả lời mẫu cho Part 1, 2, 3. Nói thử và xem từ nào máy chưa nghe ra.</p></article>
+<article class="x-card x-reveal"><i>🧠</i><h3>Từ vựng</h3><p>Flashcard và bài điền từ, ghi nhớ những từ bạn đã thuộc.</p></article>
+<article class="x-card x-reveal"><i>⏱️</i><h3>Thi thử</h3><p>Đề ngẫu nhiên có bấm giờ. AI ước lượng band khi bạn cài API key.</p></article></div></div>
+<div class="x-sec x-try x-reveal"><div><h2>Thử một thẻ từ vựng</h2>
+<button type="button" class="x-flip" aria-label="Lật thẻ"><span class="x-in"><span class="x-face"><strong>sustainable</strong><small>Bấm để lật</small></span><span class="x-face x-back"><strong>bền vững</strong><small>sustainable development</small></span></span></button></div>
+<div class="x-sheet" aria-hidden="true"><b>Task 2 · Opinion essay</b><i style="--w:92%;--i:0"></i><i style="--w:78%;--i:1"></i><i class="x-hl" style="--w:96%;--i:2"></i><i style="--w:88%;--i:3"></i><i style="--w:94%;--i:4"></i><i class="x-hl" style="--w:70%;--i:5"></i><span class="x-stamp">7.0</span></div></div>`;
   document.body.append(gate);
+  window.introEffects(gate);
   const lock = on => { gate.hidden = !on; document.documentElement.classList.toggle('locked', on) };
   lock(true);
   const $ = id => gate.querySelector('#' + id);
   const say = text => { $('authMsg').textContent = text };
   const showForm = text => { lock(true); $('authFields').hidden = false; say(text) };
-  $('authGo').onclick = () => $('authEmail').focus();
+  $('authGo').onclick = () => { scrollTo({ top: 0, behavior: 'smooth' }); $('authEmail').focus({ preventScroll: true }) };
 
   let db;
   if (cfg.supabaseUrl && cfg.supabaseKey) {

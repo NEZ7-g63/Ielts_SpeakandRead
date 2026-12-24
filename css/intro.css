@@ -1,0 +1,48 @@
+/* Trang giới thiệu (khi chưa đăng nhập). Màu lấy từ style.css. */
+.gate{overflow-x:clip}
+.gate[hidden]{display:none}
+.gate h1{font-size:clamp(34px,6vw,60px);line-height:1.15;margin:.2em 0}
+.gate h2{margin-top:0}
+.x-bar{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:30}
+.x-hero,.x-sec{max-width:1080px;margin:0 auto;padding:48px max(4vw,16px)}
+.x-hero{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;min-height:calc(100vh - 70px)}
+.x-blob{position:absolute;width:320px;height:320px;border-radius:50%;filter:blur(80px);opacity:.28;z-index:-1;animation:x-float 12s ease-in-out infinite alternate}
+.x-b1{background:#5b6cff;top:2%;left:-8%}.x-b2{background:#ff6f62;bottom:2%;right:-4%;animation-delay:-6s}
+.x-tag{color:var(--red);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.x-lead{color:var(--mut);font-size:20px;max-width:36ch}
+.x-mark{background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 88%/0 38%;animation:x-mark .8s .7s ease forwards;white-space:nowrap}
+.x-up{opacity:0;animation:x-up .7s var(--d) cubic-bezier(.2,.7,.3,1) forwards}
+.gate form{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 24px 60px #1b24662b}
+.gate input{width:100%;padding:11px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);margin-bottom:8px;transition:border-color .2s,box-shadow .2s}
+.gate input:focus{border-color:var(--c1);box-shadow:0 0 0 4px color-mix(in srgb,var(--c1) 22%,transparent)}
+.gate .btn{transition:transform .2s,box-shadow .2s}
+.gate .btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px #1b246633}
+.x-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.x-stats b{display:block;font:800 44px Archivo,sans-serif;color:var(--red)}.x-stats span{color:var(--mut)}
+.x-features h2,.x-try h2{text-align:center}
+.x-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.x-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px}
+.x-card>i{font-style:normal;font-size:34px;display:inline-block;transition:transform .3s}.x-card:hover>i{transform:scale(1.25) rotate(-8deg)}
+.x-js .x-reveal{opacity:0;transform:translateY(34px);transition:opacity .6s,transform .6s,box-shadow .3s,border-color .3s}
+.x-js .x-reveal.x-in-view{opacity:1;transform:none}
+.x-js .x-card.x-in-view:hover{transform:translateY(-8px);box-shadow:0 18px 40px #1b246626;border-color:var(--red)}
+.x-try{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.x-flip{display:block;width:100%;height:220px;border:0;background:none;padding:0;perspective:900px;cursor:pointer;color:inherit;font:inherit}
+.x-in{position:relative;display:block;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.2,.4,1)}
+.x-on .x-in{transform:rotateY(180deg)}
+.x-face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:18px;backface-visibility:hidden;box-shadow:0 14px 34px #1b246622}
+.x-face strong{font:800 32px Archivo,sans-serif}.x-face small{color:var(--mut)}
+.x-back{transform:rotateY(180deg);background:var(--deep);color:var(--onDeep)}.x-back small{color:#ccd2ff}
+.x-sheet{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 24px 60px #1b24662b;transform:rotate(2deg)}
+.x-sheet>i{display:block;height:10px;margin:18px 0;border-radius:5px;background:var(--line);width:0}
+.x-sheet>i.x-hl{background:var(--hl)}
+.x-in-view .x-sheet>i{animation:x-draw .6s calc(.2s + var(--i)*.18s) ease forwards}
+.x-stamp{position:absolute;right:-10px;bottom:-18px;width:86px;height:86px;border-radius:50%;border:4px solid var(--red);color:var(--red);background:var(--paper);display:grid;place-items:center;font:800 30px Archivo,sans-serif;opacity:0}
+.x-in-view .x-stamp{animation:x-stamp .5s 1.5s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes x-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes x-mark{to{background-size:100% 38%}}
+@keyframes x-draw{to{width:var(--w)}}
+@keyframes x-stamp{from{opacity:0;transform:scale(2.4) rotate(-30deg)}to{opacity:1;transform:rotate(-10deg)}}
+@keyframes x-float{to{transform:translate(50px,35px) scale(1.12)}}
+@media(max-width:760px){.x-hero,.x-try{grid-template-columns:1fr}.x-hero{min-height:0}.x-stats{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.gate *{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}

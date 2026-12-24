@@ -76,11 +76,13 @@ ielts-website/
 ├── speaking.html         Speaking
 ├── css/
 │   ├── style.css         Giao diện chung: màu, font, header, sidebar, nút, thẻ
+│   ├── intro.css         Trang giới thiệu và hiệu ứng
 │   └── speaking.css      Phần riêng của Speaking
 └── js/
     ├── lock.js           Ẩn nội dung đến khi đăng nhập
     ├── config.js         Thông tin Supabase (để trống = chế độ demo)
     ├── auth.js           Trang giới thiệu, đăng nhập, đồng bộ tiến độ
+    ├── intro.js          Hiệu ứng trang giới thiệu
     ├── local-accounts.js Tài khoản demo lưu trong trình duyệt
     ├── shell.js          Nút chuyển Writing / Speaking
     ├── ai.js             API key, Claude API, micro, giọng đọc
@@ -102,7 +104,7 @@ Tiến độ, bài viết nháp và lịch sử thi thử lưu trong trình duy�
 
 ## Đăng nhập
 
-- Chưa đăng nhập thì chỉ thấy trang giới thiệu. Đăng nhập xong mới vào được bài học; nút **Đăng xuất** nằm trên thanh đầu trang.
+- Chưa đăng nhập thì chỉ thấy trang giới thiệu (form đăng nhập, số liệu, tính năng, thẻ từ vựng lật được; hiệu ứng tự tắt nếu máy bật chế độ hạn chế chuyển động). Đăng nhập xong mới vào được bài học; nút **Đăng xuất** nằm trên thanh đầu trang.
 - Khi `js/config.js` còn trống (kể cả sau khi deploy), website chạy **chế độ demo** (`js/local-accounts.js`): tài khoản chỉ lưu trong trình duyệt, không phải tài khoản thật.
 
 ## Bảo mật
