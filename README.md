@@ -31,7 +31,7 @@ Dữ liệu học tập và API key trên trang Render được lưu riêng, kh�
 
 ## Tài khoản và đồng bộ tiến độ (Supabase)
 
-Khi đã cấu hình, người dùng phải đăng ký hoặc đăng nhập mới dùng được website, và tiến độ được đồng bộ giữa các thiết bị. Nếu `js/config.js` để trống, website chạy không cần tài khoản.
+Khi đã cấu hình, người dùng phải đăng ký hoặc đăng nhập mới dùng được website, và tiến độ được đồng bộ giữa các thiết bị. Nếu `js/config.js` để trống, website chạy chế độ demo: vẫn phải đăng ký, nhưng tài khoản chỉ lưu trong trình duyệt.
 
 1. Tạo dự án miễn phí tại https://supabase.com.
 2. Mở **SQL Editor**, dán toàn bộ file `supabase.sql` và bấm **Run**.
