@@ -251,6 +251,9 @@ const V=[
 const vs={topic:store.get('ielts.vtopic','All'),mode:'cards',known:new Set(store.get('ielts.known',[])),idx:0,back:false,dir:'en',order:null,q:null,score:[0,0],qo:null,qi:0,wrong:[]};
 const TV={"Education": "Giáo dục", "Environment": "Môi trường", "Technology": "Công nghệ", "Health": "Sức khỏe", "Work": "Công việc", "Crime": "Tội phạm", "Government": "Chính phủ", "Globalisation": "Toàn cầu hóa", "Media": "Truyền thông", "Transport": "Giao thông", "Cities": "Đô thị", "Family": "Gia đình", "Tourism": "Du lịch", "Culture": "Văn hóa", "Science": "Khoa học", "Essay words": "Từ học thuật"};
 const topics=['All',...Object.keys(TV)];
+const VKEEP=['mode','idx','dir','order','qo','qi','score','wrong'];
+Object.assign(vs,store.get('ielts.vstate',{}));
+$$('#vTabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.m===vs.mode));
 if(!topics.includes(vs.topic))vs.topic='All';
 const tl=t=>t==='All'?'All · Tất cả':t+' · '+TV[t];
 const pool=()=>V.filter(v=>vs.topic==='All'||v.t===vs.topic);
@@ -267,6 +270,7 @@ const hl=v=>esc(v.ex).replace(/\{(.+?)\}/,'<mark>$1</mark>');
 const startRound=ids=>{vs.qo=shuffle(ids);vs.qi=0;vs.score=[0,0];vs.wrong=[];vs.q=null};
 const nextQ=()=>{if(!vs.qo)startRound(pool().map(v=>v.i));vs.q=vs.qi<vs.qo.length?V[vs.qo[vs.qi]]:null};
 function renderV(){prog();const P=$('#vPane'),p=pool();
+const saveV=()=>store.set("ielts.vstate",Object.fromEntries(VKEEP.map(k=>[k,vs[k]])));saveV();
 if(vs.mode==='cards'){if(!vs.order||vs.order.length!==p.length)vs.order=p.map(v=>v.i);if(vs.idx>=vs.order.length)vs.idx=0;const v=V[vs.order[vs.idx]];const front=vs.dir==='en';
 const face=!vs.back?(front?`<div><div class="w">${esc(v.en)}</div><div class="pos">${esc(v.pos)}</div></div>`:`<div><div class="vi">${esc(v.vi.split(';')[0])}</div><div class="pos">${esc(v.pos)} · nghĩa tiếng Việt</div></div>`):`<div><div class="w" style="font-size:clamp(24px,4vw,32px)">${esc(v.en)}</div><div class="vi">${esc(v.vi.replace(/;/g,','))}</div><div class="ex">${hl(v)}</div></div>`;
 P.innerHTML=`<div class="fc" id="card" tabindex="0" role="button" aria-label="Flip card"><span class="tag">${vs.idx+1} / ${vs.order.length} · ${esc(v.t)}${vs.known.has(v.i)?' · learned':''}</span>${face}<span class="hint">Tap or press Space to flip</span></div>
@@ -279,7 +283,7 @@ $('#cYes').onclick=()=>{vs.known.add(v.i);saveKnown();go(1)};$('#cNo').onclick=(
 $('#cShuf').onclick=()=>{vs.order=shuffle(vs.order);vs.idx=0;vs.back=false;renderV()};$('#cDir').onclick=()=>{vs.dir=front?'vi':'en';vs.back=false;renderV()};
 return}
 if(vs.mode==='list'){P.innerHTML=`<div class="tw"><table class="stack vt"><thead><tr><th>Word</th><th>Type</th><th>Tiếng Việt</th><th>Example</th></tr></thead><tbody>${p.map(v=>`<tr><td>${esc(v.en)}${vs.known.has(v.i)?' ✓':''}</td><td>${esc(v.pos)}</td><td>${esc(v.vi.replace(/;/g,','))}</td><td>${hl(v)}</td></tr>`).join('')}</tbody></table></div>`;return}
-if(!vs.q)nextQ();const v=vs.q;
+if(!vs.q){nextQ();saveV()}const v=vs.q;
 if(!v){const n=vs.qo.length,w=vs.wrong.length;P.innerHTML=`<div class="quiz"><div class="big">Hoàn thành! ${vs.score[0]} / ${n} đúng</div><p>You finished all ${n} words${vs.topic==='All'?'':' in '+esc(tl(vs.topic))}.${w?` ${w} word${w>1?'s':''} to review.`:' Perfect round!'}</p><div class="row">${w?'<button class="btn red" id="rw">Ôn lại từ sai ('+w+')</button>':''}<button class="btn pri" id="ra">Làm lại từ đầu</button></div></div>`;if(w)$('#rw').onclick=()=>{startRound(vs.wrong);renderV()};$('#ra').onclick=()=>{startRound(pool().map(x=>x.i));renderV()};return}
 const sc=`<div class="vstat" style="margin-top:14px"><span>Câu ${vs.qi+1} / ${vs.qo.length} · đúng ${vs.score[0]}</span><span class="meter"><i style="width:${vs.qi/vs.qo.length*100}%;background:var(--c1)"></i></span></div>`;
 if(vs.mode==='vi2en'){P.innerHTML=`<div class="quiz"><p class="note">Điền từ tiếng Anh vào chỗ trống. Nghĩa tiếng Việt nằm trong ngoặc, chữ cái đầu đã cho sẵn: bạn có thể gõ phần còn lại hoặc cả từ.</p><p class="q">${gap(v)}</p><div class="row"><button class="btn pri" id="qc">Check</button><button class="btn" id="qs">Show answer</button><button class="btn" id="qn">Next</button></div><div class="res" id="qr"></div>${sc}</div>`}
