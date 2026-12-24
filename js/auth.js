@@ -25,7 +25,7 @@
 <div id="authFields" hidden><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required>
 <label for="authPass">Mật khẩu (tài khoản mới: ít nhất 8 ký tự, có chữ và số)</label><input id="authPass" type="password" autocomplete="current-password" minlength="6" required>
 <div class="row"><button type="submit" class="btn red">Đăng nhập</button><button type="button" class="btn" id="authUp">Tạo tài khoản</button></div></div>
-<p class="note" id="authLocal" hidden>Chế độ thử trên máy: tài khoản chỉ lưu trong trình duyệt này, chưa phải tài khoản thật.</p></form></div>`;
+<p class="note" id="authLocal" hidden>Bản demo: tài khoản chỉ lưu trong trình duyệt này, chưa phải tài khoản thật. Đừng dùng mật khẩu thật của bạn.</p></form></div>`;
   document.body.append(gate);
   const lock = on => { gate.hidden = !on; document.documentElement.classList.toggle('locked', on) };
   lock(true);
@@ -38,10 +38,10 @@
   if (cfg.supabaseUrl && cfg.supabaseKey) {
     if (!window.supabase) { say('Không tải được phần đăng nhập. Kiểm tra mạng rồi tải lại trang.'); return }
     db = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
-  } else if (['localhost', '127.0.0.1', ''].includes(location.hostname)) {
+  } else {
     db = window.localAccounts();
     $('authLocal').hidden = false;
-  } else { say('Website chưa được cấu hình tài khoản nên chưa đăng nhập được.'); return }
+  }
   let user = null, running = null, timer = null;
 
   /* Gộp theo từng mục: mục nào đổi trên máy này từ lần đồng bộ trước thì giữ, còn lại lấy trên mạng. */

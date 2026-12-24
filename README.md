@@ -96,8 +96,7 @@ Tiến độ, bài viết nháp và lịch sử thi thử lưu trong trình duy�
 ## Đăng nhập
 
 - Chưa đăng nhập thì chỉ thấy trang giới thiệu. Đăng nhập xong mới vào được bài học; nút **Đăng xuất** nằm trên thanh đầu trang.
-- Khi `js/config.js` còn trống và mở bằng `localhost`, website chạy **chế độ thử** (`js/local-accounts.js`): tài khoản chỉ lưu trong trình duyệt, không phải tài khoản thật.
-- Khi `js/config.js` còn trống trên tên miền thật (ví dụ Render), không ai đăng nhập được. Hãy cấu hình Supabase trước khi deploy.
+- Khi `js/config.js` còn trống (kể cả sau khi deploy), website chạy **chế độ demo** (`js/local-accounts.js`): tài khoản chỉ lưu trong trình duyệt, không phải tài khoản thật.
 
 ## Bảo mật
 

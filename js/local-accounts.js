@@ -1,4 +1,4 @@
-/* Chế độ thử trên máy: dùng khi chưa cấu hình Supabase và mở bằng localhost.
+/* Chế độ demo: dùng khi chưa cấu hình Supabase (cả trên máy lẫn khi đã deploy).
    Tài khoản và tiến độ chỉ nằm trong trình duyệt này, KHÔNG phải tài khoản thật. */
 window.localAccounts = () => {
   const read = k => { try { return JSON.parse(localStorage.getItem(k)) } catch (e) { return null } };
