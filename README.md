@@ -98,3 +98,11 @@ Tiến độ, bài viết nháp và lịch sử thi thử lưu trong trình duy�
 - Chưa đăng nhập thì chỉ thấy trang giới thiệu. Đăng nhập xong mới vào được bài học; nút **Đăng xuất** nằm trên thanh đầu trang.
 - Khi `js/config.js` còn trống và mở bằng `localhost`, website chạy **chế độ thử** (`js/local-accounts.js`): tài khoản chỉ lưu trong trình duyệt, không phải tài khoản thật.
 - Khi `js/config.js` còn trống trên tên miền thật (ví dụ Render), không ai đăng nhập được. Hãy cấu hình Supabase trước khi deploy.
+
+## Bảo mật
+
+- CSP chặn script lạ (`index.html`, `speaking.html`, `render.yaml`). Thêm dịch vụ bên ngoài thì phải cập nhật cả ba chỗ.
+- Thư viện Supabase được khoá phiên bản và kiểm tra mã băm (SRI). Nâng phiên bản thì phải đổi cả `integrity`.
+- API key Claude mặc định chỉ tồn tại đến khi đóng tab.
+- Trong Supabase nên: bật **Confirm email**, đặt độ dài mật khẩu tối thiểu 8, bật CAPTCHA nếu công khai link.
+- Website là trang tĩnh: đăng nhập bảo vệ tiến độ học, không che được nội dung bài học.

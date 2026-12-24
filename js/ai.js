@@ -7,7 +7,8 @@
 if (!window.claude) {
   const KEY = 'ielts-api-key';
   const MODEL = 'claude-opus-5-5';
-  const getKey = () => { try { return localStorage.getItem(KEY) || '' } catch (e) { return '' } };
+  const getKey = () => { try { return sessionStorage.getItem(KEY) || localStorage.getItem(KEY) || '' } catch (e) { return '' } };
+  const dropKey = () => { try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY) } catch (e) {} };
 
   /* ---- Ô nhập API key (giao diện nằm trong css/style.css) ---- */
   const btn = document.createElement('button');
@@ -15,18 +16,19 @@ if (!window.claude) {
   const dlg = document.createElement('div');
   dlg.className = 'keydlg'; dlg.hidden = true;
   dlg.innerHTML = `<div role="dialog" aria-label="API key"><h3>Cài API key cho AI</h3>
-<p>Dịch và chấm điểm cần Claude API key (bắt đầu bằng <code>sk-ant-</code>). Tạo key ở console.anthropic.com → API Keys. Key chỉ lưu trong trình duyệt này và gửi thẳng tới Anthropic.</p>
+<p>Dịch và chấm điểm cần Claude API key (bắt đầu bằng <code>sk-ant-</code>). Tạo key ở console.anthropic.com → API Keys. Key chỉ nằm trong trình duyệt này và gửi thẳng tới Anthropic. Mặc định key bị xoá khi đóng tab.</p>
 <label for="keyIn">API key</label><input id="keyIn" type="password" autocomplete="off" placeholder="sk-ant-...">
+<label><input type="checkbox" id="keyKeep"> Ghi nhớ trên máy này (không bật nếu dùng máy chung)</label>
 <div class="row"><button type="button" class="btn" id="keyDel">Xoá key</button><button type="button" class="btn" id="keyNo">Đóng</button><button type="button" class="btn red" id="keyOk">Lưu</button></div></div>`;
   const mount = () => {
     document.getElementById('side').append(btn);
     document.body.append(dlg);
     const sync = () => { btn.textContent = getKey() ? 'API key: đã cài' : 'Cài API key để dùng AI' };
     sync();
-    btn.onclick = () => { dlg.hidden = false; const i = document.getElementById('keyIn'); i.value = getKey(); i.focus() };
+    btn.onclick = () => { dlg.hidden = false; const i = document.getElementById('keyIn'); i.value = getKey(); document.getElementById('keyKeep').checked = !!localStorage.getItem(KEY); i.focus() };
     document.getElementById('keyNo').onclick = () => { dlg.hidden = true };
-    document.getElementById('keyOk').onclick = () => { try { localStorage.setItem(KEY, document.getElementById('keyIn').value.trim()) } catch (e) {} dlg.hidden = true; sync() };
-    document.getElementById('keyDel').onclick = () => { try { localStorage.removeItem(KEY) } catch (e) {} document.getElementById('keyIn').value = ''; sync() };
+    document.getElementById('keyOk').onclick = () => { dropKey(); try { (document.getElementById('keyKeep').checked ? localStorage : sessionStorage).setItem(KEY, document.getElementById('keyIn').value.trim()) } catch (e) {} dlg.hidden = true; sync() };
+    document.getElementById('keyDel').onclick = () => { dropKey(); document.getElementById('keyIn').value = ''; sync() };
   };
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 

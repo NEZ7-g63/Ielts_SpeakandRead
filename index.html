@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add('locked')</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.anthropic.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="js/lock.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IELTS Writing · IELTS Study</title>
 <meta name="claude:search" content="A study website for IELTS Writing, split into topics: Academic Task 1 charts, graphs, processes and maps, General Training letters, and every Task 2 essay type, each with a paragraph plan, useful sentences and an annotated model answer. It also has band descriptors, linking words, grammar, a B2 vocabulary trainer with 15 topics, Vietnamese flashcards and gap-fills, a timed self-test with random questions, and a page where Claude marks a pasted essay by criterion. Styled like a marked exam paper with red-pen notes.">
@@ -573,7 +575,7 @@
 <script src="js/ai.js"></script>
 <script src="js/writing.js"></script>
 <script src="js/shell.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="js/config.js"></script>
 <script src="js/local-accounts.js"></script>
 <script src="js/auth.js"></script>

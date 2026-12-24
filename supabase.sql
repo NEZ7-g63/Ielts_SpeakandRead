@@ -13,5 +13,9 @@ create policy "own progress" on public.progress
   using ((select auth.uid()) = user_id)
   with check ((select auth.uid()) = user_id);
 
-revoke all on public.progress from anon;
+revoke all on public.progress from anon, authenticated;
 grant select, insert, update on public.progress to authenticated;
+
+-- Chặn việc nhét dữ liệu rác hoặc quá lớn vào bảng.
+alter table public.progress
+  add constraint progress_data_shape check (jsonb_typeof(data) = 'object' and octet_length(data::text) <= 1000000);

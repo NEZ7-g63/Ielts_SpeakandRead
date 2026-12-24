@@ -207,3 +207,4 @@ table{font-size:13.5px}th,td{padding:6px 5px}
 .gate form h2{margin-top:0}
 .gate input{width:100%;padding:10px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);margin-bottom:8px}
 .gate .top .tbtn.hot{display:inline-flex}
+.keydlg input[type=checkbox]{width:auto;margin:0 6px 8px 0}

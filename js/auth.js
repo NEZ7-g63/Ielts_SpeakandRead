@@ -9,7 +9,7 @@
   const same = (a, b) => { const k = Object.keys(a); return k.length === Object.keys(b).length && k.every(x => a[x] === b[x]) };
   const apply = data => {
     Object.keys(snapshot()).forEach(k => { if (!(k in data)) localStorage.removeItem(k) });
-    Object.entries(data).forEach(([k, v]) => localStorage.setItem(k, v));
+    Object.entries(data).forEach(([k, v]) => { if (synced(k) && typeof v === 'string') localStorage.setItem(k, v) });
   };
   const base = () => { try { return JSON.parse(localStorage.getItem('ielts.base')) || {} } catch (e) { return {} } };
 
@@ -23,7 +23,7 @@
 <h3>Speaking</h3><p>Câu hỏi và câu trả lời mẫu cho Part 1, 2, 3 theo chủ đề, luyện nói và thi thử.</p></section>
 <form><h2>Đăng nhập</h2><p class="note" id="authMsg" role="status">Đang kiểm tra tài khoản…</p>
 <div id="authFields" hidden><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required>
-<label for="authPass">Mật khẩu (ít nhất 6 ký tự)</label><input id="authPass" type="password" autocomplete="current-password" minlength="6" required>
+<label for="authPass">Mật khẩu (tài khoản mới: ít nhất 8 ký tự, có chữ và số)</label><input id="authPass" type="password" autocomplete="current-password" minlength="6" required>
 <div class="row"><button type="submit" class="btn red">Đăng nhập</button><button type="button" class="btn" id="authUp">Tạo tài khoản</button></div></div>
 <p class="note" id="authLocal" hidden>Chế độ thử trên máy: tài khoản chỉ lưu trong trình duyệt này, chưa phải tài khoản thật.</p></form></div>`;
   document.body.append(gate);
@@ -102,6 +102,7 @@
       await db.auth.signOut();
       apply({});
       ['ielts.owner', 'ielts.base', 'ielts-api-key'].forEach(k => localStorage.removeItem(k));
+      sessionStorage.removeItem('ielts-api-key');
       location.replace('index.html');
     };
     document.querySelector('body > .top').append(b);
@@ -110,6 +111,8 @@
   const explain = e => /invalid login/i.test(e.message) ? 'Email hoặc mật khẩu chưa đúng.' : /already registered/i.test(e.message) ? 'Email này đã có tài khoản, hãy bấm Đăng nhập.' : 'Không thực hiện được: ' + e.message;
   async function submit(create) {
     if (!gate.querySelector('form').reportValidity()) return;
+    const pass = $('authPass').value;
+    if (create && !(pass.length >= 8 && /[a-z]/i.test(pass) && /\d/.test(pass))) { say('Mật khẩu mới cần ít nhất 8 ký tự, gồm cả chữ và số.'); return }
     say(create ? 'Đang tạo tài khoản…' : 'Đang đăng nhập…');
     const cred = { email: $('authEmail').value.trim(), password: $('authPass').value };
     const { data, error } = create ? await db.auth.signUp(cred) : await db.auth.signInWithPassword(cred);
