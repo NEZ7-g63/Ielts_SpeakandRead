@@ -43,7 +43,7 @@ $('#pieLeg').innerHTML=P.names.map((n,i)=>`<span><i style="background:${P.cols[i
 
 /* ---------- maps ---------- */
 const mapSVG=(title,items)=>`<svg viewBox="0 0 320 236" role="img" aria-label="Riverton ${title}"><text x="10" y="16" style="font-weight:700;font-size:13px">${title}</text><text x="296" y="18" text-anchor="middle">N ↑</text>
-<rect x="0" y="106" width="320" height="22" fill="color-mix(in srgb,var(--c1) 30%,transparent)"/><text x="40" y="121" style="font-style:italic">River</text>
+<rect x="0" y="106" width="320" height="22" fill="color-mix(in srgb,var(--c1) 30%,transparent)"/><text x="40" y="121" style="font-style:normal">River</text>
 <rect x="140" y="24" width="14" height="206" fill="var(--c5)"/>
 ${items.map(([x,y,w,h,f,t])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${f}" stroke="var(--ink)" stroke-opacity=".25"/><text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle">${t}</text>`).join('')}
 <text x="150.5" y="190" text-anchor="middle" transform="rotate(-90 150.5 190)" style="font-size:10px;fill:#fff;stroke:none">Main road</text></svg>`;
@@ -426,7 +426,7 @@ box.innerHTML=`<div class="quiz"><h3 style="margin-top:0">Chọn dạng đề ·
 <div class="row"><button class="btn red" id="stGo">Bắt đầu làm bài · Start</button></div></div>`;
 $('#stPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;ST.pick=b.dataset.k;saveST();renderST()};$('#stGo').onclick=newTest;return}
 const b=BANK[ST.id],lim=LIM[b.t]*60,min=b.t==='t2'?250:150;
-const head=`<div class="row" style="justify-content:space-between;margin:0 0 10px"><b style="font-family:Archivo,sans-serif">${esc(TVN[b.t])}</b><span class="timer"><b id="stT">--:--</b></span></div><div class="task" style="font-style:normal">${esc(b.q)}</div>${dataHTML(b)}<p class="note">Viết ít nhất ${min} từ · Write at least ${min} words.</p>`;
+const head=`<div class="row" style="justify-content:space-between;margin:0 0 10px"><b style="font-family:var(--font)">${esc(TVN[b.t])}</b><span class="timer"><b id="stT">--:--</b></span></div><div class="task" style="font-style:normal">${esc(b.q)}</div>${dataHTML(b)}<p class="note">Viết ít nhất ${min} từ · Write at least ${min} words.</p>`;
 if(ST.view==='writing'){
 box.innerHTML=`<div class="quiz">${head}<textarea id="stE" rows="16" style="width:100%;border:1.5px solid var(--line);border-radius:8px;padding:12px;background:var(--paper);line-height:1.6" placeholder="Viết bài của bạn ở đây · Write your answer here"></textarea><div class="wc"><span id="stW"></span><span class="note" id="stTip"></span></div>
 <div class="row"><button class="btn red" id="stDone">Hoàn thành · Submit</button><button class="btn" id="stNew">Đổi đề</button><button class="btn" id="stQuit">Thoát</button></div><div id="stAsk"></div></div>`;

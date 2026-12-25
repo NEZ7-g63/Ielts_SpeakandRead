@@ -12,7 +12,7 @@ Không cần cài đặt hay build.
 
 Nên dùng **Chrome** hoặc **Edge**. Bạn vẫn có thể bấm đúp `index.html` để đọc bài, nhưng tính năng micro cần chạy qua Live Server (`localhost`).
 
-Font chữ được tải từ Google Fonts, nên khi không có mạng trang sẽ dùng font mặc định của máy.
+Toàn bộ website dùng một phông chữ duy nhất (Source Serif 4, khai báo ở biến `--font` trong `css/style.css`), tải từ Google Fonts, nên khi không có mạng trang sẽ dùng font mặc định của máy.
 
 ## Nội dung
 
