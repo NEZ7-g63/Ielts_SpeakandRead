@@ -2,22 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co https://api.anthropic.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<link rel="icon" href="data:,">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script src="js/lock.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IELTS Writing · IELTS Study</title>
 <meta name="claude:search" content="A study website for IELTS Writing, split into topics: Academic Task 1 charts, graphs, processes and maps, General Training letters, and every Task 2 essay type, each with a paragraph plan, useful sentences and an annotated model answer. It also has band descriptors, linking words, grammar, a B2 vocabulary trainer with 15 topics, Vietnamese flashcards and gap-fills, a timed self-test with random questions, and a page where Claude marks a pasted essay by criterion. Styled like a marked exam paper with red-pen notes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/intro.css">
+<link rel="stylesheet" href="/lessons/css/style.css">
 
 </head>
 <body>
 <header class="top">
 <a class="brand" href="#home"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="2" width="20" height="24" rx="2" fill="#fff"/><path d="M7 9h12M7 13h12M7 17h8" stroke="#1b2466" stroke-width="2"/><path d="M17 24l8-10 2 2-8 10-3 1z" fill="#ff6f62"/></svg><span>IELTS Study</span></a>
-<nav class="switch" aria-label="Skill"><a href="index.html" data-side="writing" aria-current="page">Writing</a><a href="speaking.html" data-side="speaking">Speaking</a></nav>
+<nav class="switch" aria-label="Skill"><a href="writing.html" data-side="writing" aria-current="page">Writing</a><a href="speaking.html" data-side="speaking">Speaking</a></nav>
 <span class="sp"></span>
 <button class="tbtn" id="navToggle" aria-expanded="false" aria-controls="side">Topics</button>
 <a class="tbtn vb" href="#self-test">Self-test</a>
@@ -573,13 +571,9 @@
 </main>
 </div>
 
-<script src="js/ai.js"></script>
-<script src="js/writing.js"></script>
-<script src="js/shell.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
-<script src="js/config.js"></script>
-<script src="js/local-accounts.js"></script>
-<script src="js/intro.js"></script>
-<script src="js/auth.js"></script>
+<script src="/lessons/js/ai.js"></script>
+<script src="/lessons/js/writing.js"></script>
+<script src="/lessons/js/shell.js"></script>
+<script src="/lessons/js/sync.js"></script>
 </body>
 </html>

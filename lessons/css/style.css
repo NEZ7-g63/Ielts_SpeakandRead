@@ -198,7 +198,5 @@ table{font-size:13.5px}th,td{padding:6px 5px}
 @media(max-width:360px){.top{gap:6px;padding-inline:10px}.switch a{padding:0 7px;font-size:14px}.top .tbtn{padding:8px}}
 
 /* account */
-.locked body>:not(.gate){display:none!important}
-.gate .top .tbtn.hot{display:inline-flex}
 .keydlg input[type=checkbox]{width:auto;margin:0 6px 8px 0}
 em,i,cite,address,dfn{font-style:normal}
