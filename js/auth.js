@@ -17,26 +17,33 @@
   const gate = document.createElement('div');
   gate.className = 'gate';
   gate.innerHTML = `<div class="x-bar" aria-hidden="true"></div>
-<header class="top"><span class="brand">IELTS Study</span><span class="sp"></span><button type="button" class="tbtn hot" id="authGo">Đăng nhập</button></header>
+<header class="top"><span class="brand">IELTS Study</span><span class="x-sub">Writing &amp; Speaking</span><span class="sp"></span><button type="button" class="tbtn hot" id="authGo">Đăng nhập</button></header>
 <div class="x-hero">
-<div><p class="x-tag x-up" style="--d:0s">Writing · Speaking</p>
-<h1 class="x-up" style="--d:.08s">Luyện IELTS để đạt <span class="x-mark">Band 7</span></h1>
-<p class="x-lead x-up" style="--d:.16s">Nắm cấu trúc bài, xem bài mẫu, luyện từ vựng và thi thử trong cùng một nơi. Tiến độ được lưu theo tài khoản của bạn.</p>
-<p class="x-up" style="--d:.24s"><button type="button" class="btn x-more">Xem có gì bên trong ↓</button></p></div>
-<form class="x-up" style="--d:.2s"><h2>Đăng nhập</h2><p class="note" id="authMsg" role="status">Đang kiểm tra tài khoản…</p>
+<div class="x-up"><p class="x-tag">Tài liệu tự học IELTS</p>
+<h1>Học viết và nói <em>có phương pháp</em></h1>
+<p class="x-lead">Nắm cấu trúc từng dạng bài, đối chiếu với bài mẫu có chú thích, mở rộng vốn từ học thuật và tự đánh giá theo đúng tiêu chí chấm thi.</p>
+<p><button type="button" class="x-more">Xem mục lục ↓</button></p></div>
+<form class="x-up"><h2>Đăng nhập</h2><p class="note" id="authMsg" role="status">Đang kiểm tra tài khoản…</p>
 <div id="authFields" hidden><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required>
-<label for="authPass">Mật khẩu (tài khoản mới: ít nhất 8 ký tự, có chữ và số)</label><input id="authPass" type="password" autocomplete="current-password" minlength="6" required>
-<div class="row"><button type="submit" class="btn red">Đăng nhập</button><button type="button" class="btn" id="authUp">Tạo tài khoản</button></div></div>
+<label for="authPass">Mật khẩu</label><input id="authPass" type="password" autocomplete="current-password" minlength="6" required aria-describedby="authHint"><p class="note" id="authHint">Tài khoản mới: ít nhất 8 ký tự, có chữ và số.</p>
+<div class="row"><button type="submit" class="btn pri">Đăng nhập</button><button type="button" class="btn" id="authUp">Tạo tài khoản</button></div></div>
 <p class="note" id="authLocal" hidden>Bản demo: tài khoản chỉ lưu trong trình duyệt này, chưa phải tài khoản thật. Đừng dùng mật khẩu thật của bạn.</p></form></div>
-<div class="x-sec x-stats x-reveal"><div><b data-count="12">12</b><span>chủ đề Speaking</span></div><div><b data-count="15">15</b><span>chủ đề từ vựng</span></div><div><b data-count="190">190</b><span>từ vựng B2</span></div><div><b data-count="3">3</b><span>Part Speaking</span></div></div>
-<div class="x-sec x-features"><h2 class="x-reveal">Học gì ở đây?</h2><div class="x-grid">
-<article class="x-card x-reveal"><i>✍️</i><h3>Writing</h3><p>Task 1, thư General Training và các dạng Task 2, kèm dàn ý và bài mẫu có chú thích.</p></article>
-<article class="x-card x-reveal"><i>🎙️</i><h3>Speaking</h3><p>Câu trả lời mẫu cho Part 1, 2, 3. Nói thử và xem từ nào máy chưa nghe ra.</p></article>
-<article class="x-card x-reveal"><i>🧠</i><h3>Từ vựng</h3><p>Flashcard và bài điền từ, ghi nhớ những từ bạn đã thuộc.</p></article>
-<article class="x-card x-reveal"><i>⏱️</i><h3>Thi thử</h3><p>Đề ngẫu nhiên có bấm giờ. AI ước lượng band khi bạn cài API key.</p></article></div></div>
-<div class="x-sec x-try x-reveal"><div><h2>Thử một thẻ từ vựng</h2>
-<button type="button" class="x-flip" aria-label="Lật thẻ"><span class="x-in"><span class="x-face"><strong>sustainable</strong><small>Bấm để lật</small></span><span class="x-face x-back"><strong>bền vững</strong><small>sustainable development</small></span></span></button></div>
-<div class="x-sheet" aria-hidden="true"><b>Task 2 · Opinion essay</b><i style="--w:92%;--i:0"></i><i style="--w:78%;--i:1"></i><i class="x-hl" style="--w:96%;--i:2"></i><i style="--w:88%;--i:3"></i><i style="--w:94%;--i:4"></i><i class="x-hl" style="--w:70%;--i:5"></i><span class="x-stamp">7.0</span></div></div>`;
+<dl class="x-sec x-stats x-reveal"><div><dt>Chủ đề Speaking</dt><dd>12</dd></div><div><dt>Chủ đề từ vựng</dt><dd>15</dd></div><div><dt>Từ vựng B2</dt><dd>190</dd></div><div><dt>Phần thi nói</dt><dd>3</dd></div></dl>
+<div class="x-sec x-features x-reveal"><h2>Mục lục</h2><ol class="x-toc">
+<li><h3>Writing</h3><p>Academic Task 1, thư General Training và các dạng Task 2, kèm dàn ý và bài mẫu có chú thích.</p></li>
+<li><h3>Speaking</h3><p>Câu trả lời mẫu cho Part 1, 2 và 3 theo chủ đề; luyện nói và xem từ nào máy chưa nhận ra.</p></li>
+<li><h3>Từ vựng</h3><p>Thẻ ghi nhớ và bài điền từ, lưu lại những từ bạn đã thuộc.</p></li>
+<li><h3>Tự đánh giá</h3><p>Đề ngẫu nhiên có tính giờ. Khi cài API key, AI ước lượng band theo từng tiêu chí.</p></li></ol></div>
+<div class="x-sec x-reveal"><h2>Tiêu chí chấm thi</h2><table class="x-table"><thead><tr><th scope="col">Writing</th><th scope="col">Speaking</th></tr></thead><tbody>
+<tr><td>Task Achievement / Task Response</td><td>Fluency and Coherence</td></tr>
+<tr><td>Coherence and Cohesion</td><td>Pronunciation</td></tr>
+<tr><td>Lexical Resource</td><td>Lexical Resource</td></tr>
+<tr><td>Grammatical Range and Accuracy</td><td>Grammatical Range and Accuracy</td></tr></tbody></table>
+<p class="x-caption">Mỗi kỹ năng được chấm theo bốn tiêu chí, trọng số bằng nhau.</p></div>
+<div class="x-sec x-try x-reveal"><figure class="x-sample"><figcaption>Đoạn mở bài mẫu · Task 2</figcaption>
+<p>It is <mark>often argued</mark> that university education should be free for all students. <mark>While</mark> this would widen access, I believe the cost ought to be <mark>shared</mark> between governments and graduates.</p>
+<ol><li><b>often argued</b>: diễn đạt lại đề bài một cách khách quan.</li><li><b>While</b>: ghi nhận ý kiến đối lập.</li><li><b>shared</b>: nêu rõ lập trường của người viết.</li></ol></figure>
+<div><h2>Thuật ngữ</h2><button type="button" class="x-flip" aria-label="Lật thẻ"><span class="x-in"><span class="x-face"><strong>sustainable</strong><small>adjective · bấm để xem nghĩa</small></span><span class="x-face x-back"><strong>bền vững</strong><small>sustainable development</small></span></span></button></div></div>`;
   document.body.append(gate);
   window.introEffects(gate);
   const lock = on => { gate.hidden = !on; document.documentElement.classList.toggle('locked', on) };

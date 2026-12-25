@@ -1,17 +1,11 @@
-/* Hiệu ứng của trang giới thiệu: hiện dần khi cuộn, số đếm tăng, thẻ lật, thanh cuộn. */
+/* Hiệu ứng của trang giới thiệu: hiện dần khi cuộn, thẻ lật, thanh tiến độ cuộn. */
 window.introEffects = gate => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const count = el => {
-    const end = +el.dataset.count, t0 = performance.now();
-    const step = t => { const p = Math.max(0, Math.min(1, (t - t0) / 1100)); el.textContent = Math.round(end * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(step) };
-    requestAnimationFrame(step);
-  };
   if ('IntersectionObserver' in window) {
     gate.classList.add('x-js');
     const seen = new IntersectionObserver(list => list.forEach(e => {
       if (!e.isIntersecting) return;
       e.target.classList.add('x-in-view');
-      if (!calm) e.target.querySelectorAll('[data-count]').forEach(count);
       seen.unobserve(e.target);
     }), { threshold: .15 });
     gate.querySelectorAll('.x-reveal').forEach(el => seen.observe(el));
