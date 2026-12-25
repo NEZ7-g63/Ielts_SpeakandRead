@@ -43,7 +43,8 @@
 <div class="x-sec x-try x-reveal"><figure class="x-sample"><figcaption>Đoạn mở bài mẫu · Task 2</figcaption>
 <p>It is <mark>often argued</mark> that university education should be free for all students. <mark>While</mark> this would widen access, I believe the cost ought to be <mark>shared</mark> between governments and graduates.</p>
 <ol><li><b>often argued</b>: diễn đạt lại đề bài một cách khách quan.</li><li><b>While</b>: ghi nhận ý kiến đối lập.</li><li><b>shared</b>: nêu rõ lập trường của người viết.</li></ol></figure>
-<div><h2>Thuật ngữ</h2><button type="button" class="x-flip" aria-label="Lật thẻ"><span class="x-in"><span class="x-face"><strong>sustainable</strong><small>adjective · bấm để xem nghĩa</small></span><span class="x-face x-back"><strong>bền vững</strong><small>sustainable development</small></span></span></button></div></div>`;
+<div><h2>Thuật ngữ</h2><button type="button" class="x-flip" aria-label="Lật thẻ"><span class="x-in"><span class="x-face"><strong>sustainable</strong><small>adjective · bấm để xem nghĩa</small></span><span class="x-face x-back"><strong>bền vững</strong><small>sustainable development</small></span></span></button></div></div>
+<footer class="x-foot x-reveal">Website này dùng để luyện tập IELTS cho Duy Anh</footer>`;
   document.body.append(gate);
   window.introEffects(gate);
   const lock = on => { gate.hidden = !on; document.documentElement.classList.toggle('locked', on) };

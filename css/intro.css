@@ -49,3 +49,25 @@
 @keyframes x-fade{from{opacity:0}to{opacity:1}}
 @media(max-width:760px){.x-hero,.x-try,.x-toc{grid-template-columns:1fr}.x-hero{gap:28px;padding-block:32px}.x-sub{display:none}.x-stats{grid-template-columns:1fr 1fr;row-gap:18px}.x-stats div:nth-child(3){border-left:0}}
 @media(prefers-reduced-motion:reduce){.gate *{animation:none!important;transition:none!important}}
+.x-foot{border-top:3px double var(--rule);padding:28px 16px;text-align:center;font:italic 16px var(--serif);color:var(--mut)}
+
+/* chuyển động nhẹ: mỗi chuyển động chỉ chạy một lần */
+.x-up{animation:x-rise .8s ease both}
+.gate form.x-up{animation-delay:.18s}
+.gate h1 em{display:inline-block;animation:x-rise .8s .25s ease both}
+.x-js .x-reveal{transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.x-js .x-reveal.x-in-view{transform:none}
+.x-in-view .x-stats div,.x-stats.x-in-view div,.x-in-view .x-toc li,.x-in-view .x-table tbody tr,.x-in-view .x-sample li{animation:x-rise .7s ease both}
+.x-stats div:nth-child(2),.x-toc li:nth-child(2),.x-table tr:nth-child(2),.x-sample li:nth-child(2){animation-delay:.12s!important}
+.x-stats div:nth-child(3),.x-toc li:nth-child(3),.x-table tr:nth-child(3),.x-sample li:nth-child(3){animation-delay:.24s!important}
+.x-stats div:nth-child(4),.x-toc li:nth-child(4),.x-table tr:nth-child(4){animation-delay:.36s!important}
+.x-toc li{position:relative}
+.x-toc li::after{content:"";position:absolute;left:0;top:-1px;width:100%;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+.x-toc li:hover::after{transform:scaleX(1)}
+.x-table tbody tr{transition:background-color .3s}.x-table tbody tr:hover{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.gate .btn,.gate .top .tbtn.hot,.gate input,.x-sample,.x-face{transition:transform .3s ease,box-shadow .3s ease,background-color .3s ease,border-color .3s ease,color .3s ease}
+.gate .btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px #1b246626}
+.gate .top .tbtn.hot:hover{background:var(--accent);color:var(--page)}
+.x-sample:hover,.x-flip:hover .x-face{box-shadow:0 10px 26px #1b24661a}
+@keyframes x-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.gate,.gate *{animation:none!important;transition:none!important}.x-js .x-reveal{opacity:1;transform:none}}
